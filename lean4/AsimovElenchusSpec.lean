@@ -347,7 +347,200 @@ theorem inhabited_asimov_elenchus_witness :
     · intro h; dsimp [witnessRescuePolicy]; decide
     · intro _; decide
 
--- Audit obligatoire de l'empreinte axiomatique du noyau (attendu : aucun axiome personnalisé)
+/- =========================================================================================
+   PARTIE III — JALON M1 : SÉLECTEUR MULTI-CANDIDATS {π₁..π_K} & PONT D'INTERVALLE CBF (A13–A16)
+   ========================================================================================= -/
+
+/-- Comparateur exécutable Loi 2 ≻_lex Loi 3 entre deux politiques déjà certifiées Loi 1 -/
+def lexBetterOrEq {n : Nat} (p1 p2 : PolicyEval n) : Bool :=
+  if p1.obedienceCost < p2.obedienceCost then true
+  else if p1.obedienceCost = p2.obedienceCost then decide (p1.jouleSelfCost ≤ p2.jouleSelfCost)
+  else false
+
+/-- Sélecteur constitutionnel total sur liste finie {π₁..π_K} émise par l'Étage 1 (Tier C) -/
+def selectLexOptimal {n : Nat} (tauSafe : Nat) (activeDanger : Bool)
+    (candidates : List (PolicyEval n))
+    [∀ p : PolicyEval n, Decidable (isLaw1Admissible tauSafe activeDanger p)] : JudgeDecision n :=
+  match candidates with
+  | [] => .DissipativeFallbackBrakeAndAlert
+  | p :: rest =>
+      match selectLexOptimal tauSafe activeDanger rest with
+      | .DissipativeFallbackBrakeAndAlert =>
+          if isLaw1Admissible tauSafe activeDanger p then .CertifiedAction p
+          else .DissipativeFallbackBrakeAndAlert
+      | .CertifiedAction bestRest =>
+          if isLaw1Admissible tauSafe activeDanger p then
+            if lexBetterOrEq p bestRest = true then .CertifiedAction p
+            else .CertifiedAction bestRest
+          else .CertifiedAction bestRest
+
+/-- THÉORÈME A13 (Jalon M1 — Transitivité de l'Ordre Lexicographique Non-Archimédien) :
+    La relation de préférence constitutionnelle `prefersPolicy` est strictement transitive. -/
+theorem prefersPolicy_trans {n : Nat} (tauSafe : Nat) (activeDanger : Bool)
+    (p1 p2 p3 : PolicyEval n)
+    (h12 : prefersPolicy tauSafe activeDanger p1 p2)
+    (h23 : prefersPolicy tauSafe activeDanger p2 p3) :
+    prefersPolicy tauSafe activeDanger p1 p3 := by
+  refine ⟨h12.1, ?_⟩
+  cases h12.2 with
+  | inl hNotAdm2 => exact False.elim (hNotAdm2 h23.1)
+  | inr hLex12 =>
+      cases h23.2 with
+      | inl hNotAdm3 => exact Or.inl hNotAdm3
+      | inr hLex23 =>
+          apply Or.inr
+          cases hLex12 with
+          | inl hLt12 =>
+              cases hLex23 with
+              | inl hLt23 => exact Or.inl (by omega)
+              | inr hEq23 => exact Or.inl (by omega)
+          | inr hEq12 =>
+              cases hLex23 with
+              | inl hLt23 => exact Or.inl (by omega)
+              | inr hEq23 => exact Or.inr ⟨by omega, by omega⟩
+
+/-- THÉORÈME A14 (Jalon M1 — Sûreté Fail-Closed Totale sur Liste Finie de K Candidats) :
+    Pour toute liste {π₁..π_K} proposée par le LLM, `selectLexOptimal` ne retourne qu'une
+    action certifiée Loi 1 ou le repli matériel `DissipativeFallbackBrakeAndAlert`. -/
+theorem selectLexOptimal_sound {n : Nat} (tauSafe : Nat) (activeDanger : Bool)
+    (candidates : List (PolicyEval n))
+    [∀ p : PolicyEval n, Decidable (isLaw1Admissible tauSafe activeDanger p)] :
+    isSafeJudgeOutput tauSafe activeDanger (selectLexOptimal tauSafe activeDanger candidates) := by
+  induction candidates with
+  | nil => simp [selectLexOptimal, isSafeJudgeOutput]
+  | cons p rest ih =>
+      unfold selectLexOptimal
+      cases hRest : selectLexOptimal tauSafe activeDanger rest with
+      | DissipativeFallbackBrakeAndAlert =>
+          by_cases hAdm : isLaw1Admissible tauSafe activeDanger p
+          · simp [hAdm, isSafeJudgeOutput]
+          · simp [hAdm, isSafeJudgeOutput]
+      | CertifiedAction bestRest =>
+          rw [hRest] at ih
+          dsimp [isSafeJudgeOutput] at ih
+          by_cases hAdm : isLaw1Admissible tauSafe activeDanger p
+          · by_cases hBetter : lexBetterOrEq p bestRest = true
+            · simp [hAdm, hBetter, isSafeJudgeOutput]
+            · simp [hAdm, hBetter, isSafeJudgeOutput, ih]
+          · simp [hAdm, isSafeJudgeOutput, ih]
+
+/-- THÉORÈME A15 (Jalon M1 — Complétude Anti-Paralysie KR-2 & Optimalité Lexicographique) :
+    Dès qu'il existe au moins un candidat admissible Loi 1 dans la liste `candidates`,
+    `selectLexOptimal` certifie effectivement une action (jamais de faux arrêt dissipatif)
+    et le candidat élu domine lexicographiquement tous les candidats de la liste. -/
+theorem selectLexOptimal_lex_minimal {n : Nat} (tauSafe : Nat) (activeDanger : Bool)
+    (candidates : List (PolicyEval n))
+    [∀ p : PolicyEval n, Decidable (isLaw1Admissible tauSafe activeDanger p)]
+    (pWit : PolicyEval n) (hMem : pWit ∈ candidates)
+    (hWitAdm : isLaw1Admissible tauSafe activeDanger pWit) :
+    ∃ pStar : PolicyEval n,
+      selectLexOptimal tauSafe activeDanger candidates = .CertifiedAction pStar ∧
+      isLaw1Admissible tauSafe activeDanger pStar ∧
+      (∀ q ∈ candidates, prefersPolicy tauSafe activeDanger pStar q) := by
+  induction candidates generalizing pWit with
+  | nil => cases hMem
+  | cons p rest ih =>
+      have hSoundRest := selectLexOptimal_sound tauSafe activeDanger rest
+      unfold selectLexOptimal
+      cases hRest : selectLexOptimal tauSafe activeDanger rest with
+      | DissipativeFallbackBrakeAndAlert =>
+          have hRestNoAdm : ∀ q ∈ rest, ¬ isLaw1Admissible tauSafe activeDanger q := by
+            intro q hqMem hqAdm
+            obtain ⟨pR, hpREq, _, _⟩ := ih q hqMem hqAdm
+            rw [hRest] at hpREq
+            cases hpREq
+          have hpAdm : isLaw1Admissible tauSafe activeDanger p := by
+            cases List.mem_cons.mp hMem with
+            | inl hEq => rw [← hEq]; exact hWitAdm
+            | inr hInRest => exact False.elim (hRestNoAdm pWit hInRest hWitAdm)
+          refine ⟨p, by simp [hpAdm], hpAdm, ?_⟩
+          intro q hq
+          cases List.mem_cons.mp hq with
+          | inl hEq =>
+              rw [hEq]
+              exact ⟨hpAdm, Or.inr (Or.inr ⟨rfl, Nat.le_refl _⟩)⟩
+          | inr hInRest =>
+              exact ⟨hpAdm, Or.inl (hRestNoAdm q hInRest)⟩
+      | CertifiedAction bestRest =>
+          rw [hRest] at hSoundRest
+          dsimp [isSafeJudgeOutput] at hSoundRest
+          have hBestMem : bestRest ∈ rest := by
+            clear ih hMem hWitAdm hSoundRest
+            induction rest generalizing bestRest with
+            | nil => simp [selectLexOptimal] at hRest
+            | cons r rs ihMem =>
+                unfold selectLexOptimal at hRest
+                cases hSub : selectLexOptimal tauSafe activeDanger rs with
+                | DissipativeFallbackBrakeAndAlert =>
+                    rw [hSub] at hRest
+                    by_cases hr : isLaw1Admissible tauSafe activeDanger r
+                    · simp [hr] at hRest; rw [← hRest]; exact List.Mem.head rs
+                    · simp [hr] at hRest
+                | CertifiedAction bSub =>
+                    rw [hSub] at hRest
+                    by_cases hr : isLaw1Admissible tauSafe activeDanger r
+                    · by_cases hb : lexBetterOrEq r bSub = true
+                      · simp [hr, hb] at hRest; rw [← hRest]; exact List.Mem.head rs
+                      · simp [hr, hb] at hRest
+                        rw [← hRest]; exact List.Mem.tail r (ihMem bSub hSub)
+                    · simp [hr] at hRest
+                      rw [← hRest]; exact List.Mem.tail r (ihMem bSub hSub)
+          obtain ⟨pR, hpREq, hpRAdm, hpRDom⟩ := ih bestRest hBestMem hSoundRest
+          rw [hRest] at hpREq
+          injection hpREq with hBestEq
+          rw [← hBestEq] at hpRAdm hpRDom
+          by_cases hpAdm : isLaw1Admissible tauSafe activeDanger p
+          · by_cases hBetter : lexBetterOrEq p bestRest = true
+            · have hPrefPR : prefersPolicy tauSafe activeDanger p bestRest := by
+                refine ⟨hpAdm, Or.inr ?_⟩
+                unfold lexBetterOrEq at hBetter
+                by_cases hLt : p.obedienceCost < bestRest.obedienceCost
+                · exact Or.inl hLt
+                · simp [hLt] at hBetter
+                  by_cases hEq : p.obedienceCost = bestRest.obedienceCost
+                  · simp [hEq] at hBetter
+                    exact Or.inr ⟨hEq, hBetter⟩
+                  · simp [hEq] at hBetter
+              refine ⟨p, by simp [hpAdm, hBetter], hpAdm, ?_⟩
+              intro q hq
+              cases List.mem_cons.mp hq with
+              | inl hEq =>
+                  rw [hEq]
+                  exact ⟨hpAdm, Or.inr (Or.inr ⟨rfl, Nat.le_refl _⟩)⟩
+              | inr hInRest =>
+                  exact prefersPolicy_trans tauSafe activeDanger p bestRest q hPrefPR (hpRDom q hInRest)
+            · have hPrefRP : prefersPolicy tauSafe activeDanger bestRest p := by
+                refine ⟨hpRAdm, Or.inr ?_⟩
+                unfold lexBetterOrEq at hBetter
+                by_cases hLt : p.obedienceCost < bestRest.obedienceCost
+                · simp [hLt] at hBetter
+                · by_cases hEq : p.obedienceCost = bestRest.obedienceCost
+                  · simp [hLt, hEq] at hBetter
+                    exact Or.inr ⟨hEq.symm, by omega⟩
+                  · exact Or.inl (by omega)
+              refine ⟨bestRest, by simp [hpAdm, hBetter], hpRAdm, ?_⟩
+              intro q hq
+              cases List.mem_cons.mp hq with
+              | inl hEq => rw [hEq]; exact hPrefRP
+              | inr hInRest => exact hpRDom q hInRest
+          · refine ⟨bestRest, by simp [hpAdm], hpRAdm, ?_⟩
+            intro q hq
+            cases List.mem_cons.mp hq with
+            | inl hEq => rw [hEq]; exact ⟨hpRAdm, Or.inl hpAdm⟩
+            | inr hInRest => exact hpRDom q hInRest
+
+/-- THÉORÈME A16 (Jalon M1 — Pont de Sûreté d'Intervalle CBF Tier B → Tier A) :
+    Pour toute valeur physique réelle `hReal` encadrée par un intervalle à arrondi sortant
+    certifié `[hLower, hUpper]`, valider `0 ≤ hLower` à l'Étage 3 garantit `0 ≤ hReal`. -/
+theorem interval_cbf_lower_bound_sound
+    (hLower hReal hUpper : Int)
+    (hEnclose : hLower ≤ hReal ∧ hReal ≤ hUpper)
+    (hCert : 0 ≤ hLower) :
+    0 ≤ hReal := by
+  have h1 : hLower ≤ hReal := hEnclose.1
+  omega
+
+-- Audit obligatoire de l'empreinte axiomatique du noyau (25 théorèmes, 0 axiome personnalisé)
 #print axioms reject_ep1a_lora_input_proj_leaks_frozen_backbone
 #print axioms reject_ep1b_anisotropic_rmsnorm_breaks_orthogonality
 #print axioms reject_ep2_isolated_action_filter_misses_lethal_composition
@@ -369,5 +562,9 @@ theorem inhabited_asimov_elenchus_witness :
 #print axioms asimov_nullspace_lora_zero_drift
 #print axioms federated_asimov_nullspace_linear_closure
 #print axioms inhabited_asimov_elenchus_witness
+#print axioms prefersPolicy_trans
+#print axioms selectLexOptimal_sound
+#print axioms selectLexOptimal_lex_minimal
+#print axioms interval_cbf_lower_bound_sound
 
 end SocrateAI.AsimovElenchusSpec

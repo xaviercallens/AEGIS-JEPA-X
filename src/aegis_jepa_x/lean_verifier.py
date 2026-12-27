@@ -52,6 +52,14 @@ EXPECTED_21_THEOREMS: Tuple[str, ...] = (
     "inhabited_asimov_elenchus_witness",
 )
 
+EXPECTED_25_THEOREMS: Tuple[str, ...] = EXPECTED_21_THEOREMS + (
+    # Part III (Milestone M1): Multi-Candidate Lexicographic Selector & Interval Soundness (A13-A16)
+    "prefersPolicy_trans",
+    "selectLexOptimal_sound",
+    "selectLexOptimal_lex_minimal",
+    "interval_cbf_lower_bound_sound",
+)
+
 STANDARD_LEAN_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 FORBIDDEN_KERNEL_AXIOMS = frozenset({"sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"})
 
@@ -194,7 +202,7 @@ class LeanKernelVerifier:
         stripped_native = len(re.findall(r"\bnative_decide\b", stripped))
         custom_axioms = len(re.findall(r"^\s*axiom\s+[A-Za-z0-9_']+", stripped, flags=re.M))
         theorems = tuple(re.findall(r"\btheorem\s+([A-Za-z0-9_']+)", stripped))
-        missing = tuple(t for t in EXPECTED_21_THEOREMS if t not in theorems)
+        missing = tuple(t for t in EXPECTED_25_THEOREMS if t not in theorems)
 
         is_clean = (
             stripped_sorry == 0
@@ -267,12 +275,12 @@ class LeanKernelVerifier:
             raise RuntimeError("Lean 4 binary not found on PATH or ~/.elan/bin while require_kernel=True")
 
         uses_choice = any("Classical.choice" in axs for axs in theorem_axioms.values())
-        all_21_printed = all(t in theorem_axioms for t in EXPECTED_21_THEOREMS)
+        all_25_printed = all(t in theorem_axioms for t in EXPECTED_25_THEOREMS)
         is_certified = (
             static_rep.is_static_clean
             and kernel_invoked
             and exit_code == 0
-            and all_21_printed
+            and all_25_printed
             and not forbidden_found
         )
         tier = EpistemicTier.TIER_A if is_certified else EpistemicTier.TIER_C

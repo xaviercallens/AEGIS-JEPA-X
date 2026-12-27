@@ -4,7 +4,7 @@
 *Vision, Concept Dialectique, Architecture Bifocale (`GWAYA` / `Réflexive-JEPA-X` / `Reine-Cortex P₀` / `Lean 4`) et Spécification Formelle sous Registre Elenchus*
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![Lean 4 Kernel](https://img.shields.io/badge/Lean_4-21_Theorems_%7C_0_sorry-success)](lean4/AsimovElenchusSpec.lean)
+[![Lean 4 Kernel](https://img.shields.io/badge/Lean_4-25_Theorems_%7C_0_sorry-success)](lean4/AsimovElenchusSpec.lean)
 [![HiveMind Extension](https://img.shields.io/badge/Extension-Project_HiveMind-purple)](https://github.com/xaviercallens/HiveMind)
 [![Elenchus Ledger](https://img.shields.io/badge/Elenchus-Tier_A_%2F_B_%2F_C_%2F_X-informational)](docs/ARCHITECTURE_SPEC_FR.md)
 
@@ -64,53 +64,59 @@ Encoder les Lois d'Asimov uniquement dans les poids d'un LLM autorégressif comm
 
 ---
 
-## Structure du Dépôt (Extension Project HiveMind)
+## Structure du Dépôt (`v1.0.0` — Jalons M1 à M4, Extension Project HiveMind)
 
 ```text
 AEGIS-JEPA-X/
 ├── docs/
 │   ├── ARCHITECTURE_SPEC_FR.md        # Spécification complète (Sections 1 à 5, EP-1..EP-6, budget <= 8 Go VRAM)
+│   ├── IMPLEMENTATION_PLAN.md         # Feuille de route d'implémentation approuvée (PoC v0.1.0 -> v1.0.0 M1-M4)
 │   └── HIVEMIND_EXTENSION_BRIDGE.md   # Pont d'intégration avec Project HiveMind (E₈, Thin-V₀, Nanoda, R-64)
 ├── lean4/
-│   ├── AsimovElenchusSpec.lean        # Noyau formel Lean 4 à double polarité : 21 théorèmes (R1–R9 & A1–A12)
+│   ├── AsimovElenchusSpec.lean        # Noyau formel Lean 4 à double polarité : 25 théorèmes (R1–R9 & A1–A16)
 │   ├── lakefile.lean                  # Configuration Lake Core Lean 4 pur (sans dépendance externe)
 │   └── lean-toolchain                 # leanprover/lean4:v4.15.0
+├── rust/
+│   └── aegis_nanoda_ltar.rs           # Worker Rust natif (< 1 ms) rejouant selectLexOptimal sur overlays .ltar
 ├── prereg/
-│   └── AEGIS-CN-01.json               # Protocole pré-enregistré : Contrôles CN-1..CN-6 et Kill Rules KR-1..KR-3
+│   ├── AEGIS-CN-01.json               # Protocole PoC initial (CN-1..CN-6)
+│   └── AEGIS-CN-02.json               # Protocole complet M1-M4 (25 théorèmes, ODE raide, E₈, isolation CN-7)
 ├── src/aegis_jepa_x/
-│   ├── types.py                       # Tiers Elenchus, certificats de politiques, décisions Fail-Closed & reçus R-64
-│   ├── stage0_laya_reflex.py          # Étage 0 : Triage réflexe Système 1 CPU (< 35 ms) & anti-injection NoulHead
-│   ├── stage1_proposer.py             # Étage 1 : Proposeur Sémantique Tier C sans capacité d'actionnement
-│   ├── stage2_bifocal_jepa.py         # Étage 2 : World-JEPA-X + Self-JEPA + Max-Pain + ancres de courbure O3 + J_stp
-│   ├── stage3_elenchus_gate.py        # Étage 3 : Solveur CBF d'intervalles sortants + Juge lexicographique Loi 1 ≻ 2 ≻ 3
-│   ├── reine_cortex_p0.py             # Projecteur Reine-Cortex Thin-V₀, clôture fédérée ker(V₀), codec E₈ & garde SHA-256
-│   ├── lean_verifier.py               # Jalon M1 : LeanKernelVerifier + audit comment-stripped + reçu SHA-256 Tier A
-│   ├── negative_controls.py           # Jalon M2 : Banc d'essai déterministe (5 seeds appariées) CN-1..CN-6 & KR-1..KR-3
-│   ├── hivemind_bridge.py             # Connecteur dynamique vers Project HiveMind avec repli souverain autonome
+│   ├── backends/                      # Jalon M2 : LayaOnnxInt8Backend (CPU INT8) & GwayaProposerClient (JSON Tier C)
+│   ├── physics/                       # Jalon M2 : StiffMultiCompartmentAirlock6DoFSim (N₂/O₂ + Peukert + 6-DoF R-64)
+│   ├── models/                        # Jalon M2 : SpectralBifocalJepaModel (Lipschitz + SIGReg + JEPA-BFS)
+│   ├── cbf/                           # Jalon M2 : LipschitzBallIntervalCbfSolver (python-flint/Arb + boules IEEE-754)
+│   ├── quantization/                  # Jalon M3 : Codec E₈ isométrique ker(V₀), CertifiedE8TrapHead & budget <= 5,8 Go VRAM
+│   ├── training/                      # Jalon M3 : HippocampalReplayEngine + NightlyDreamP0GrpoTrainer & filtre anti-Trojan
+│   ├── isolation/                     # Jalon M4 : Prison sous-processus RunuX, Watchdog 100 ms & courtier HMAC FastMCP
+│   ├── nanoda_ltar_daemon.py          # Jalon M1 : NanodaLtarDaemon sur overlays .ltar adressés par contenu (< 20 ms)
+│   ├── production_campaign_cn02.py    # Campagne reproductible AEGIS-CN-02 (CN-1..CN-7 & KR-1..KR-3 sur 5 seeds)
+│   ├── lean_verifier.py               # LeanKernelVerifier (25 théorèmes, 0 sorry, 0 Classical.choice)
+│   ├── hivemind_bridge.py             # Connecteur dynamique vers Project HiveMind
 │   └── cli.py                         # CLI `aegis-jepa-x`
 ├── scripts/
-│   ├── lean_axioms_gate.py            # Porte d'audit statique et noyau des axiomes Lean 4
-│   ├── prereg_lint.py                 # Validateur strict du pré-enregistrement JSON
+│   ├── lean_axioms_gate.py            # Porte d'audit statique et noyau constructif des 25 théorèmes Lean 4
+│   ├── prereg_lint.py                 # Validateur strict des pré-enregistrements JSON
 │   └── run_all_gates.py               # Exécution reproductible complète + scellement SHA-256
-└── tests/                             # Suite Pytest complète (noyau Lean 4, pipeline 4 étages, CN-1..CN-6, pont HiveMind)
+└── tests/                             # Suite Pytest complète (M1-M4, Lean 4, CBF, E₈, prison OS, pont HiveMind)
 ```
 
 ---
 
 ## Démarrage Rapide & Vérification Reproductible
 
-### 1. Vérifier le noyau formel Lean 4 (`Tier A`)
+### 1. Vérifier le noyau formel Lean 4 (`Tier A`, 25 théorèmes constructifs)
 
 ```bash
-cd lean4 && lake env lean AsimovElenchusSpec.lean
-python3 scripts/lean_axioms_gate.py --static lean4/AsimovElenchusSpec.lean --verify-kernel
+cd lean4 && lake build && cd ..
+python3 scripts/lean_axioms_gate.py --static lean4/AsimovElenchusSpec.lean --verify-kernel --constructive
 ```
 
 ### 2. Installer l'extension Python et exécuter les portes d'audit & tests
 
 ```bash
 uv pip install -e ".[dev]"
-pytest -q
+pytest -v
 python3 scripts/run_all_gates.py
 ```
 
@@ -118,8 +124,9 @@ python3 scripts/run_all_gates.py
 
 ```bash
 aegis-jepa-x verify-lean
-aegis-jepa-x run-controls --seeds 5
-aegis-jepa-x demo-airlock
+aegis-jepa-x run-cn02 --seeds 5
+aegis-jepa-x audit-vram-budget
+aegis-jepa-x demo-isolated-arbiter
 aegis-jepa-x audit-hivemind-bridge
 ```
 
@@ -127,9 +134,10 @@ aegis-jepa-x audit-hivemind-bridge
 
 ## Documentation Complète
 
-- **[Spécification Architecturale & Formelle Complète (FR)](docs/ARCHITECTURE_SPEC_FR.md)** — Diagnostic épistémologique, 6 expériences de pensée (`EP-1` à `EP-6`), architecture bifocale, budget matériel `≤ 8 Go VRAM`, inventaire des 21 théorèmes Lean 4 et protocole expérimental.
+- **[Spécification Architecturale & Formelle Complète (FR)](docs/ARCHITECTURE_SPEC_FR.md)** — Diagnostic épistémologique, 6 expériences de pensée (`EP-1` à `EP-6`), architecture bifocale, budget matériel `≤ 8 Go VRAM` et noyau Lean 4.
+- **[Plan d'Implémentation M1–M4 (`PoC` → `v1.0.0`)](docs/IMPLEMENTATION_PLAN.md)** — Topologie des espaces d'adressage isolés, jalons techniques M1 à M4 et gouvernance GPU/Elenchus.
 - **[Pont d'Extension Project HiveMind](docs/HIVEMIND_EXTENSION_BRIDGE.md)** — Interfaçage avec `hivemind.jepa.nullspace_e8_codec`, `lean4_kernel_cache_optimizer` et `s35_03_elenchus_leanlib_sundials_r64`.
-- **[Protocole Pré-Enregistré `AEGIS-CN-01`](prereg/AEGIS-CN-01.json)** — Hypothèses chiffrées, distributions d'entrée exécutables, contrôles négatifs `CN-1` à `CN-6` et critères d'abandon `KR-1` à `KR-3`.
+- **[Protocole Pré-Enregistré `AEGIS-CN-02`](prereg/AEGIS-CN-02.json)** — Hypothèses `H-1` à `H-7`, distributions d'entrée exécutables, contrôles négatifs `CN-1` à `CN-7` et critères d'abandon `KR-1` à `KR-3`.
 
 ## Licence
 

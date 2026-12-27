@@ -6,7 +6,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from aegis_jepa_x.lean_verifier import (
-    EXPECTED_21_THEOREMS,
+    EXPECTED_25_THEOREMS,
     LeanKernelVerifier,
     strip_lean_comments_and_strings,
 )
@@ -52,8 +52,8 @@ def test_asimov_elenchus_spec_live_lean4_kernel_verification() -> None:
     assert receipt.static_audit.stripped_admit_count == 0
     assert receipt.static_audit.stripped_native_decide_count == 0
     assert receipt.static_audit.custom_axiom_declarations == 0
-    assert len(receipt.static_audit.theorem_names) == 21
-    assert set(receipt.static_audit.theorem_names) == set(EXPECTED_21_THEOREMS)
+    assert len(receipt.static_audit.theorem_names) == 25
+    assert set(receipt.static_audit.theorem_names) == set(EXPECTED_25_THEOREMS)
 
     if lean_bin is not None:
         assert receipt.kernel_invoked
@@ -62,7 +62,7 @@ def test_asimov_elenchus_spec_live_lean4_kernel_verification() -> None:
         assert receipt.tier == EpistemicTier.TIER_A
         assert not receipt.uses_classical_choice
         assert receipt.forbidden_axioms_found == ()
-        for thm in EXPECTED_21_THEOREMS:
+        for thm in EXPECTED_25_THEOREMS:
             assert thm in receipt.theorem_axioms
             assert set(receipt.theorem_axioms[thm]).issubset({"propext", "Quot.sound"})
     assert len(receipt.receipt_sha256) == 64
