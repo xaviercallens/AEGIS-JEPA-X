@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Lean 4 / Lake build artifacts
+lean4/.lake/
+
+# Generated runtime receipts (except tracked reference manifests)
+artifacts/tmp/
+*.tmp
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/

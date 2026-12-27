@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+title: "AEGIS-JEPA-X: Exocortex Neuro-Symbolique Complémentaire aux LLM pour un Alignement Constitutionnel d'Inspiration Asimovienne"
+message: "If you use AEGIS-JEPA-X or its Lean 4 constitutional specification (AsimovElenchusSpec.lean), please cite AEGIS-JEPA-X together with Project HiveMind and rusty-SUNDIALS."
+type: software
+authors:
+  - family-names: Callens
+    given-names: Xavier
+    alias: xaviercallens
+    affiliation: "SocrateAI Lab / Project HiveMind / Programme ANSE"
+repository-code: "https://github.com/xaviercallens/AEGIS-JEPA-X"
+url: "https://github.com/xaviercallens/AEGIS-JEPA-X"
+license: AGPL-3.0-or-later
+version: 0.1.0
+date-released: "2026-12-27"
+keywords:
+  - neuro-symbolic-ai
+  - constitutional-alignment
+  - asimov-laws
+  - jepa
+  - reflexive-jepa
+  - lean4-verification
+  - control-barrier-functions
+  - reine-cortex
+  - null-space-projection
+  - e8-lattice-quantization
+  - elenchus
+  - project-hivemind
+references:
+  - type: software
+    title: "Project HiveMind: Decentralized Consumer-GPU Sparse Mixture-of-Experts & Outer-Loop DiLoCo Swarm"
+    authors:
+      - family-names: Callens
+        given-names: Xavier
+    year: 2026
+    version: "4.4.0"
+    url: "https://github.com/xaviercallens/HiveMind"
+    doi: "10.5281/zenodo.24553269"
+  - type: software
+    title: "rusty-SUNDIALS: Formally Verified Scientific Machine Learning Engine for Exascale Physics and Planetary Carbon Capture"
+    authors:
+      - family-names: Callens
+        given-names: Xavier
+    year: 2026
+    version: "9.0.1"
+    url: "https://github.com/xaviercallens/rusty-SUNDIALS"
