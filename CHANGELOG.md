@@ -2,6 +2,12 @@
 
 Toutes les évolutions notables de ce projet sont consignées dans ce fichier conformément à la discipline de pré-enregistrement ANSE / Elenchus.
 
+## [1.0.2] — 2026-12-27
+
+### Added
+- **Manifeste AEGIS-Asimov bilingue Français / Anglais** ([`MANIFESTO.md`](MANIFESTO.md)) : charte constitutionnelle en sept articles (`Article 0` à `Article VI`) pour des robots et intelligences artificielles respectueux et subordonnés à l'humain, illustrée article par article par les 25 théorèmes Lean 4 constructifs et les résultats scellés `CN-1`..`CN-7` du PoC.
+- **Emblème architectural `E8 · SYSTEMA · COGNITIO`** ([`docs/assets/aegis_asimov_manifesto_emblem.jpg`](docs/assets/aegis_asimov_manifesto_emblem.jpg)) illustrant la séparation structurelle entre le proposeur linguistique, le bouclier formel $E_8$ / Lean 4 protégeant l'humain et les actionneurs robotiques.
+
 ## [1.0.1] — 2026-12-27
 
 ### Added
