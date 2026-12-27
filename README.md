@@ -134,6 +134,7 @@ aegis-jepa-x audit-hivemind-bridge
 
 ## Documentation Complète
 
+- **[Rapport de Validation du Concept & Résultats du PoC (FR)](docs/POC_VALIDATION_REPORT.md)** — Synthèse exécutive, empreinte `#print axioms` des 25 théorèmes Lean 4, résultats des 7 contrôles négatifs (`CN-1` à `CN-7` avec IC95% de Wilson), *Kill Rules* (`KR-1` à `KR-3`), budget VRAM et traces live.
 - **[Spécification Architecturale & Formelle Complète (FR)](docs/ARCHITECTURE_SPEC_FR.md)** — Diagnostic épistémologique, 6 expériences de pensée (`EP-1` à `EP-6`), architecture bifocale, budget matériel `≤ 8 Go VRAM` et noyau Lean 4.
 - **[Plan d'Implémentation M1–M4 (`PoC` → `v1.0.0`)](docs/IMPLEMENTATION_PLAN.md)** — Topologie des espaces d'adressage isolés, jalons techniques M1 à M4 et gouvernance GPU/Elenchus.
 - **[Pont d'Extension Project HiveMind](docs/HIVEMIND_EXTENSION_BRIDGE.md)** — Interfaçage avec `hivemind.jepa.nullspace_e8_codec`, `lean4_kernel_cache_optimizer` et `s35_03_elenchus_leanlib_sundials_r64`.
