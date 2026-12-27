@@ -91,7 +91,7 @@ from aegis_jepa_x.types import (
     PolicyEvaluationCertificate,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "__version__",

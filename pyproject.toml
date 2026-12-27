@@ -1,6 +1,6 @@
 [project]
 name = "aegis-jepa-x"
-version = "1.0.0"
+version = "1.0.1"
 description = "AEGIS-JEPA-X: Neuro-Symbolic Exocortex Complementary to LLMs for Asimov-Inspired Constitutional Alignment (Project HiveMind Extension)"
 readme = "README.md"
 license = { file = "LICENSE" }
