@@ -10,7 +10,7 @@ authors:
 repository-code: "https://github.com/xaviercallens/AEGIS-JEPA-X"
 url: "https://github.com/xaviercallens/AEGIS-JEPA-X"
 license: AGPL-3.0-or-later
-version: 0.1.0
+version: 1.0.2
 date-released: "2026-12-27"
 keywords:
   - neuro-symbolic-ai
