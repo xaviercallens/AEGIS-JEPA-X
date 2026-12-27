@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   verify-lean4-and-pytest:
-    name: Lean 4 Kernel (21 Theorems) + Prereg Lint + Pytest
+    name: Lean 4 Kernel (25 Theorems) + Rust .ltar + Prereg Lint + Pytest
     runs-on: ubuntu-latest
     steps:
       - name: Checkout AEGIS-JEPA-X
@@ -32,16 +32,18 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev]"
 
-      - name: Strict Pre-registration Gate (AEGIS-CN-01)
-        run: python scripts/prereg_lint.py prereg/AEGIS-CN-01.json --strict
+      - name: Strict Pre-registration Gates (AEGIS-CN-01 & AEGIS-CN-02)
+        run: |
+          python scripts/prereg_lint.py prereg/AEGIS-CN-01.json --strict
+          python scripts/prereg_lint.py prereg/AEGIS-CN-02.json --strict
 
-      - name: Lean 4 Kernel Compilation & Constructive Axiom Gate
+      - name: Lean 4 Kernel Compilation (25 Theorems) & Constructive Axiom Gate
         run: |
           cd lean4 && lake build && cd ..
           python scripts/lean_axioms_gate.py --static lean4/AsimovElenchusSpec.lean --verify-kernel --constructive
 
-      - name: Run Pytest Suite
+      - name: Run Full M1-M4 Pytest Suite
         run: pytest -v
 
-      - name: Reproducibility & SHA-256 Receipt Gate
+      - name: Reproducibility & SHA-256 Receipt Gate (AEGIS-CN-02)
         run: python scripts/run_all_gates.py

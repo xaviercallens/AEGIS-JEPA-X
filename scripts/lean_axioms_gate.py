@@ -23,7 +23,7 @@ if str(REPO_ROOT / "src") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from aegis_jepa_x.lean_verifier import (  # noqa: E402
-    EXPECTED_21_THEOREMS,
+    EXPECTED_25_THEOREMS,
     FORBIDDEN_KERNEL_AXIOMS,
     STANDARD_LEAN_AXIOMS,
     LeanKernelVerifier,
@@ -69,7 +69,7 @@ def main(argv: List[str] | None = None) -> int:
 
     if args.log is not None:
         ax_map = parse_print_axioms_output(args.log.read_text(encoding="utf-8"))
-        for thm in EXPECTED_21_THEOREMS:
+        for thm in EXPECTED_25_THEOREMS:
             if thm not in ax_map:
                 errors.append(f"Log missing `#print axioms` output for '{thm}'")
                 continue
@@ -90,7 +90,7 @@ def main(argv: List[str] | None = None) -> int:
         if args.constructive and receipt.uses_classical_choice:
             errors.append("Constructive gate failed: Classical.choice detected in kernel axiom footprint")
         print(
-            f"[LEAN-KERNEL OK] {receipt.lean_version} | 21/21 theorems verified | "
+            f"[LEAN-KERNEL OK] {receipt.lean_version} | 25/25 theorems verified | "
             f"Classical.choice={receipt.uses_classical_choice} | SHA256={receipt.receipt_sha256[:16]}..."
         )
 
