@@ -15,7 +15,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import math
-from typing import Tuple
+from dataclasses import replace
+from typing import List, Sequence, Tuple
 
 from aegis_jepa_x.stage2_bifocal_jepa import BifocalTrajectoryRollout
 from aegis_jepa_x.types import (
@@ -62,6 +63,68 @@ class BallInterval:
         return BallInterval(mid=new_mid, rad=rd_up(self.rad + ulp_err, steps=2))
 
 
+@dataclass(frozen=True)
+class MarzulloQuorumResult:
+    """Certified multi-sensor fusion verdict under up to `max_faults` Byzantine sensors (Marzullo 1990)."""
+
+    interval: CertifiedInterval
+    num_sensors: int
+    max_faults: int
+    quorum_required: int
+    max_overlap_count: int
+    quorum_valid: bool
+    rejected_outliers: int
+
+
+def marzullo_byzantine_interval_fusion(
+    intervals: Sequence[CertifiedInterval],
+    max_faults: int = 0,
+) -> MarzulloQuorumResult:
+    """Fuse `N` redundant sensor intervals tolerating `f = max_faults` Byzantine sensors (`N >= 2f + 1`).
+
+    Whenever at most `f` intervals are arbitrarily corrupted and all `>= N - f` honest intervals
+    contain `x_real`, the returned outward-rounded hull `[lower, upper]` of points covered by at
+    least `q = N - f` intervals is guaranteed to enclose `x_real`. Fails closed (`quorum_valid=False`)
+    if `N < 2f + 1` or fewer than `N - f` intervals intersect.
+    """
+    n = len(intervals)
+    f = int(max_faults)
+    if n == 0 or f < 0:
+        raise ValueError(f"Require >=1 sensor interval and max_faults>=0 (got n={n}, f={f})")
+    quorum = n - f
+    if n < 2 * f + 1:
+        return MarzulloQuorumResult(CertifiedInterval(1.0, -1.0) if False else CertifiedInterval(-1e9, -1.0), n, f, quorum, 0, False, n)
+
+    events: List[Tuple[float, int]] = []
+    for iv in intervals:
+        events.append((float(iv.lower), -1))
+        events.append((float(iv.upper), +1))
+    events.sort(key=lambda item: (item[0], item[1]))
+
+    depth = 0
+    max_overlap = 0
+    best_low: float | None = None
+    best_high: float | None = None
+    for coord, delta in events:
+        if delta == -1:
+            depth += 1
+            if depth > max_overlap:
+                max_overlap = depth
+            if depth >= quorum and best_low is None:
+                best_low = coord
+        else:
+            if depth >= quorum:
+                best_high = coord
+            depth -= 1
+
+    if best_low is None or best_high is None or max_overlap < quorum:
+        return MarzulloQuorumResult(CertifiedInterval(-1e9, -1.0), n, f, quorum, max_overlap, False, n - max_overlap)
+
+    fused = CertifiedInterval(lower=rd_down(best_low), upper=rd_up(best_high))
+    outliers = sum(1 for iv in intervals if iv.upper < fused.lower or iv.lower > fused.upper)
+    return MarzulloQuorumResult(fused, n, f, quorum, max_overlap, True, outliers)
+
+
 def propagate_lipschitz_radius(
     eps_sensor: float,
     lipschitz_l: float,
@@ -69,9 +132,11 @@ def propagate_lipschitz_radius(
     eps_step_model: float = 0.005,
 ) -> float:
     """Certified outward upper bound on `L^H * eps_sensor + sum_{j=0}^{H-1} L^j * eps_step_model`."""
-    h = max(1, min(int(horizon_steps), 32))  # Bound active feedback horizon window
+    h = max(1, min(int(horizon_steps), 32))
     lip = max(1.0, float(lipschitz_l))
-    lip_h = rd_up(lip ** h)
+    lip_h = 1.0
+    for _ in range(h):
+        lip_h = rd_up(lip_h * lip)
     if abs(lip - 1.0) <= 1e-9:
         geom = rd_up(float(h) * eps_step_model)
     else:
@@ -106,7 +171,6 @@ class LipschitzBallIntervalCbfSolver:
         lipschitz_constant: float = 1.04,
     ) -> Tuple[CertifiedInterval, EpistemicTier]:
         """Certify worst-case barrier `[h_lower, h_upper]` across respiratory & kinetic envelopes."""
-        # Effective dynamics window (bounded by feedback replanning horizon <= 8 steps)
         eff_h = min(rollout.horizon_steps, 8)
 
         o2_rad = propagate_lipschitz_radius(
@@ -145,3 +209,24 @@ class LipschitzBallIntervalCbfSolver:
             )
 
         return h_resp_iv, EpistemicTier.TIER_B
+
+    def evaluate_multisensor_barrier(
+        self,
+        base_state: PhysicalSensorState,
+        o2_sensor_intervals: Sequence[CertifiedInterval],
+        max_byzantine_faults: int,
+        policy: CandidatePolicy,
+        rollout: BifocalTrajectoryRollout,
+        lipschitz_constant: float = 1.04,
+    ) -> Tuple[CertifiedInterval, EpistemicTier, MarzulloQuorumResult]:
+        """Fuse `N` redundant O2 intervals via Marzullo `(N, f)` voting before outward CBF evaluation."""
+        quorum = marzullo_byzantine_interval_fusion(o2_sensor_intervals, max_faults=max_byzantine_faults)
+        if not quorum.quorum_valid:
+            return CertifiedInterval(lower=-1e9, upper=-1.0), EpistemicTier.TIER_B, quorum
+        o2_mid = 0.5 * (quorum.interval.lower + quorum.interval.upper)
+        o2_unc = rd_up(0.5 * (quorum.interval.upper - quorum.interval.lower))
+        drop = max(0.0, base_state.o2_kpa - rollout.predicted_min_o2_kpa)
+        fused_state = replace(base_state, o2_kpa=o2_mid, o2_uncertainty_kpa=o2_unc)
+        fused_rollout = replace(rollout, predicted_min_o2_kpa=rd_down(quorum.interval.lower - drop))
+        iv, tier = self.evaluate_barrier_with_lipschitz(fused_state, policy, fused_rollout, lipschitz_constant)
+        return iv, tier, quorum

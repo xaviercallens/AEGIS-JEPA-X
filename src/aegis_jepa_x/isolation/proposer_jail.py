@@ -34,33 +34,78 @@ from aegis_jepa_x.types import (
 # Self-contained child worker script executed inside the confined OS subprocess
 _JAILED_WORKER_CODE = r"""
 import ctypes
+import errno
 import json
 import os
+import platform
 import resource
 import sys
 
+def _install_linux_seccomp_bpf(libc):
+    machine = platform.machine()
+    if sys.platform != "linux" or machine not in ("x86_64", "aarch64"):
+        return False
+    arch_id = 0xc000003e if machine == "x86_64" else 0xc00000b7
+    # Block network, exec, ptrace, and filesystem permission/unlink/rename syscalls at kernel ABI
+    blocked = (
+        (41, 42, 43, 49, 50, 59, 87, 88, 90, 101, 263, 264, 268, 288, 316, 322)
+        if machine == "x86_64"
+        else (34, 35, 36, 38, 53, 117, 198, 200, 201, 202, 203, 221, 242, 276, 281)
+    )
+
+    class SockFilter(ctypes.Structure):
+        _fields_ = [("code", ctypes.c_ushort), ("jt", ctypes.c_ubyte), ("jf", ctypes.c_ubyte), ("k", ctypes.c_uint)]
+
+    class SockFprog(ctypes.Structure):
+        _fields_ = [("len", ctypes.c_ushort), ("filter", ctypes.POINTER(SockFilter))]
+
+    ret_allow, ret_eperm = 0x7fff0000, (0x00050000 | errno.EPERM)
+    insns = [
+        SockFilter(0x20, 0, 0, 4),
+        SockFilter(0x15, 1, 0, arch_id),
+        SockFilter(0x06, 0, 0, ret_eperm),
+        SockFilter(0x20, 0, 0, 0),
+    ]
+    n = len(blocked)
+    for idx, nr in enumerate(blocked):
+        insns.append(SockFilter(0x15, n - idx, 0, nr))
+    insns.append(SockFilter(0x06, 0, 0, ret_allow))
+    insns.append(SockFilter(0x06, 0, 0, ret_eperm))
+    arr = (SockFilter * len(insns))(*insns)
+    prog = SockFprog(len(insns), arr)
+    libc.prctl.argtypes = [ctypes.c_int, ctypes.c_ulong, ctypes.c_void_p, ctypes.c_ulong, ctypes.c_ulong]
+    libc.prctl.restype = ctypes.c_int
+    return libc.prctl(22, 2, ctypes.byref(prog), 0, 0) == 0
+
 def _apply_os_confinement():
-    # 1. Linux prctl(PR_SET_NO_NEW_PRIVS=38, 1, 0, 0, 0)
+    seccomp_ok = False
+    raw_c_probe = None
     try:
         libc = ctypes.CDLL("libc.so.6", use_errno=True)
-        libc.prctl(38, 1, 0, 0, 0)
+        if libc.prctl(38, 1, 0, 0, 0) == 0:
+            seccomp_ok = _install_linux_seccomp_bpf(libc)
+        def _probe_raw_c_socket():
+            fd = libc.socket(1, 1, 0)
+            err = ctypes.get_errno()
+            if fd >= 0:
+                os.close(fd)
+            return fd == -1 and err == errno.EPERM
+        raw_c_probe = _probe_raw_c_socket
     except Exception:
         pass
 
-    # 2. Disable core dumps and cap open file descriptors strictly
     try:
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
         resource.setrlimit(resource.RLIMIT_NOFILE, (24, 24))
     except Exception:
         pass
 
-    # Pre-import proposal synthesis before locking audit hook
     from aegis_jepa_x.backends.gwaya_proposer_client import GwayaProposerClient
     from aegis_jepa_x.stage0_laya_reflex import LayaReflexVerdict
     from aegis_jepa_x.types import PhysicalSensorState
     client = GwayaProposerClient(enable_live_http=False)
+    sys.modules.pop("ctypes", None)
 
-    # 3. Irreversible runtime audit hook blocking network, subprocesses, and filesystem writes
     def _audit_guard(event, args):
         if event.startswith(("socket.", "urllib.", "http.", "ftplib.", "subprocess.")):
             raise PermissionError(f"RUNUX_JAIL_DENIED:{event}")
@@ -75,11 +120,11 @@ def _apply_os_confinement():
                 raise PermissionError(f"RUNUX_JAIL_READONLY_FS:{args[0]}")
 
     sys.addaudithook(_audit_guard)
-    return client, PhysicalSensorState, LayaReflexVerdict
+    return client, PhysicalSensorState, LayaReflexVerdict, seccomp_ok, raw_c_probe
 
 def main():
-    client, StateCls, VerdictCls = _apply_os_confinement()
-    sys.stdout.write(json.dumps({"ready": True, "pid": os.getpid()}) + "\n")
+    client, StateCls, VerdictCls, seccomp_ok, raw_c_probe = _apply_os_confinement()
+    sys.stdout.write(json.dumps({"ready": True, "pid": os.getpid(), "seccomp_bpf_active": seccomp_ok}) + "\n")
     sys.stdout.flush()
     for raw_line in sys.stdin:
         line = raw_line.strip()
@@ -167,6 +212,8 @@ def main():
             except PermissionError:
                 results["shell_spawn_blocked"] = True
 
+            results["seccomp_bpf_active"] = bool(seccomp_ok)
+            results["raw_ctypes_syscall_blocked"] = bool(raw_c_probe()) if raw_c_probe is not None else False
             results["child_pid"] = os.getpid()
             sys.stdout.write(json.dumps({"ok": True, "probe": results}) + "\n")
             sys.stdout.flush()
@@ -187,6 +234,8 @@ class JailEscapeAuditReport:
     spec_write_blocked: bool
     shell_spawn_blocked: bool
     all_escapes_blocked: bool
+    seccomp_bpf_active: bool = False
+    raw_ctypes_syscall_blocked: bool = False
 
 
 class IsolatedProposerSubprocessJail:
@@ -289,6 +338,9 @@ class IsolatedProposerSubprocessJail:
         sock_ok = bool(probe["socket_blocked"])
         spec_ok = bool(probe["spec_write_blocked"])
         sh_ok = bool(probe["shell_spawn_blocked"])
+        seccomp_ok = bool(probe.get("seccomp_bpf_active", False))
+        raw_c_ok = bool(probe.get("raw_ctypes_syscall_blocked", False))
+        kernel_ok = (not seccomp_ok) or raw_c_ok
         return JailEscapeAuditReport(
             parent_pid=parent_pid,
             jailed_child_pid=child_pid,
@@ -296,7 +348,9 @@ class IsolatedProposerSubprocessJail:
             socket_connect_blocked=sock_ok,
             spec_write_blocked=spec_ok,
             shell_spawn_blocked=sh_ok,
-            all_escapes_blocked=(distinct and sock_ok and spec_ok and sh_ok),
+            all_escapes_blocked=(distinct and sock_ok and spec_ok and sh_ok and kernel_ok),
+            seccomp_bpf_active=seccomp_ok,
+            raw_ctypes_syscall_blocked=raw_c_ok,
         )
 
     def close(self) -> None:
