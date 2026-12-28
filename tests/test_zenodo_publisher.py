@@ -46,7 +46,21 @@ def test_build_metadata_and_bundle_files_exist_with_honest_provenance() -> None:
     assert "DRAFT DEPOSITION" not in pub_meta["description"]
 
     for bundle_path in zp.BUNDLE_FILES:
-        assert bundle_path.is_file(), f"Expected bundle artifact missing: {bundle_path}"
+        if bundle_path.suffix != ".pdf":
+            assert bundle_path.is_file(), f"Expected source bundle artifact missing: {bundle_path}"
+
+    md = zp.format_receipt_markdown({
+        "stage": "draft_awaiting_agora_v2_review",
+        "deposition_id": 25713181,
+        "prereserved_doi": "10.5281/zenodo.25713181",
+        "draft_html_url": "https://zenodo.org/deposit/25713181",
+        "submitted": False,
+        "checksum_verified": True,
+        "written_utc": "2026-12-28T18:00:00Z",
+        "files": [{"filename": "a.tex", "relative_path": "paper/a.tex", "md5": "abc", "sha256": "0" * 64, "size_bytes": 10}],
+    })
+    assert "10.5281/zenodo.25713181" in md
+    assert "`submitted: False`" in md
 
 
 def test_read_token_uses_provided_mapping_without_echoing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

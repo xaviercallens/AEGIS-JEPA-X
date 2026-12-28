@@ -104,13 +104,38 @@ def write_doi_tex(doi: str, *, published: bool, target_dir: Path = PAPER_DIR) ->
 
 
 def compile_pdf(paper_dir: Path = PAPER_DIR) -> None:
-    for _ in range(2):
+    for _ in range(3):
         proc = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "aegis_jepa_x_preprint.tex"],
                               cwd=str(paper_dir), capture_output=True, text=True, check=False)
         if proc.returncode != 0:
             raise RuntimeError(f"pdflatex failed:\n{proc.stdout[-1200:]}")
     for ext in (".aux", ".log", ".out"):
         (paper_dir / f"aegis_jepa_x_preprint{ext}").unlink(missing_ok=True)
+
+
+def format_receipt_markdown(receipt: dict[str, Any]) -> str:
+    doi = receipt.get("doi") or receipt.get("prereserved_doi")
+    url = receipt.get("record_html_url") or receipt.get("draft_html_url")
+    rows = [
+        f"| `{f['filename']}` | `{f['relative_path']}` | `{f['md5']}` | `{f['sha256'][:16]}...` | `{f['size_bytes']}` |"
+        for f in receipt.get("files", [])
+    ]
+    return "\n".join([
+        "# Zenodo Deposition Receipt (`AEGIS-JEPA-X`)",
+        "",
+        f"- **Stage**: `{receipt['stage']}` (`submitted: {receipt['submitted']}`, `checksum_verified: {receipt['checksum_verified']}`)",
+        f"- **Deposition ID**: `{receipt['deposition_id']}` | **DOI**: `{doi}`",
+        f"- **URL**: <{url}> | **Updated (UTC)**: `{receipt['written_utc']}`",
+        "",
+        "| File | Source Path | MD5 | SHA-256 (prefix) | Bytes |",
+        "| :--- | :--- | :--- | :--- | ---: |",
+        *rows,
+        "",
+        "```json",
+        json.dumps(receipt, indent=2),
+        "```",
+        "",
+    ])
 
 
 def build_metadata(*, version: str, published: bool) -> dict[str, Any]:
@@ -122,10 +147,11 @@ def build_metadata(*, version: str, published: bool) -> dict[str, Any]:
         "<code>Lean 4.15.0</code> (<code>Tier A</code>). Five-seed <i>in-silico</i> benchmarks (<code>CN-1</code>&ndash;"
         "<code>CN-7</code>) are deterministic CPU checks tagged <code>proposed tier X (awaiting review)</code>.</p>"
         "<p><b>AEGIS-JEPA-X</b> strips autoregressive LLMs of direct executive authority (confining Stage 1 inside an "
-        "OS subprocess jail as a <code>Tier C</code> proposer) and arbitrates plans via an INT8 CPU reflex gate, a "
-        "bifocal <code>World/Self-JEPA</code> rollout with pointwise <code>Max-Pain</code>, outward-rounded interval "
-        "Control Barrier Functions, a persistent Rust <code>.ltar</code> certificate daemon, and Thin-<i>V</i><sub>0</sub> "
-        "+ subspace-isometric Gosset <i>E</i><sub>8</sub> continual memory inside <code>ker(V_{0,Asimov})</code>.</p>"
+        "OS subprocess + Linux <code>seccomp-bpf</code> jail as a <code>Tier C</code> proposer) and arbitrates plans via "
+        "an INT8 CPU reflex gate, a bifocal <code>World/Self-JEPA</code> rollout with pointwise <code>Max-Pain</code>, "
+        "Marzullo Byzantine multi-sensor outward-rounded interval Control Barrier Functions, a persistent Rust "
+        "<code>.ltar</code> certificate daemon, and Thin-<i>V</i><sub>0</sub> + subspace-isometric Gosset "
+        "<i>E</i><sub>8</sub> continual memory inside <code>ker(V_{0,Asimov})</code>.</p>"
     )
     return {
         "metadata": {
@@ -230,7 +256,7 @@ def main(argv: list[str] | None = None) -> int:
             "record_html_url": f"https://zenodo.org/records/{dep_id}", "submitted": True,
             "checksum_verified": True, "files": uploaded, "written_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }
-    (PAPER_DIR / "ZENODO_DEPOSITION_RECEIPT.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    (PAPER_DIR / "ZENODO_DEPOSITION_RECEIPT.md").write_text(format_receipt_markdown(receipt), encoding="utf-8")
     print(json.dumps(receipt, indent=2))
     return 0
 
