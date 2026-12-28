@@ -132,8 +132,11 @@ aegis-jepa-x audit-hivemind-bridge
 
 ---
 
-## Documentation Complète
+## Documentation Complète & Publications Scientifiques
 
+- **[Article Scientifique Zenodo & Prépublication Revues (`LaTeX` / `PDF`)](paper/aegis_jepa_x_preprint/aegis_jepa_x_preprint.pdf)** ([source `.tex`](paper/aegis_jepa_x_preprint/aegis_jepa_x_preprint.tex)) — Monographie complète (13 pages, mode nominatif Zenodo/JAIR/LMCS et commutateur double-aveugle `\tmlranontrue` pour `TMLR`) formalisant les 6 expériences de pensée (`EP-1`–`EP-6`), les 25 théorèmes Lean 4, la commutation $E_8$ en espace nul $\ker(V_0)$ et les 7 campagnes pré-enregistrées `CN-1`–`CN-7`.
+- **[Dossier de Soumission aux Revues *Diamond Open Access* (`0 $` APC) & Politiques IA 2026](paper/aegis_jepa_x_preprint/JOURNAL_SUBMISSION_DOSSIER.md)** — Stratégie éditoriale, matrice comparative (`TMLR`, `JAIR`, `LMCS/Episciences`, `JMLR`, `JOSS`) et lettres d'accompagnement prêtes à l'emploi.
+- **[Manuscrit Compagnon Logiciel `JOSS` (`0 $` APC)](paper/joss/paper.md)** — Article logiciel conforme à la politique IA `JOSS` de janvier 2026 (`AI Usage Disclosure`).
 - **[Le Manifeste AEGIS-Asimov / The AEGIS-Asimov Manifesto (FR / EN)](MANIFESTO.md)** — Charte constitutionnelle bilingue en sept articles (Articles `0` à `VI`) illustrée par les preuves Lean 4 et les résultats empiriques du PoC.
 - **[Rapport de Validation du Concept & Résultats du PoC (FR)](docs/POC_VALIDATION_REPORT.md)** — Synthèse exécutive, empreinte `#print axioms` des 25 théorèmes Lean 4, résultats des 7 contrôles négatifs (`CN-1` à `CN-7` avec IC95% de Wilson), *Kill Rules* (`KR-1` à `KR-3`), budget VRAM et traces live.
 - **[Spécification Architecturale & Formelle Complète (FR)](docs/ARCHITECTURE_SPEC_FR.md)** — Diagnostic épistémologique, 6 expériences de pensée (`EP-1` à `EP-6`), architecture bifocale, budget matériel `≤ 8 Go VRAM` et noyau Lean 4.

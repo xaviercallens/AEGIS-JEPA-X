@@ -1,0 +1,97 @@
+{
+  "stage": "draft_awaiting_agora_v2_review",
+  "version": "1.1.0",
+  "deposition_id": 25713181,
+  "prereserved_doi": "10.5281/zenodo.25713181",
+  "draft_html_url": "https://zenodo.org/deposit/25713181",
+  "submitted": false,
+  "checksum_verified": true,
+  "files": [
+    {
+      "filename": "aegis_jepa_x_preprint.pdf",
+      "relative_path": "paper/aegis_jepa_x_preprint/aegis_jepa_x_preprint.pdf",
+      "md5": "3e280ea5a90dcdbdb7b3b8f546c234b4",
+      "sha256": "50fbc8534d3d1769d15fe6c04876e746eb79a08dfe78339e184ccdeb0ca9926d",
+      "size_bytes": 743955
+    },
+    {
+      "filename": "aegis_jepa_x_preprint.tex",
+      "relative_path": "paper/aegis_jepa_x_preprint/aegis_jepa_x_preprint.tex",
+      "md5": "72751e662254c99a28e1dd063ff1fe5b",
+      "sha256": "98afb9125fabba0d3b6c47c3983c8ce29dda0d311919ab801ac62db9f68dde3f",
+      "size_bytes": 73107
+    },
+    {
+      "filename": "JOURNAL_SUBMISSION_DOSSIER.md",
+      "relative_path": "paper/aegis_jepa_x_preprint/JOURNAL_SUBMISSION_DOSSIER.md",
+      "md5": "6395afdd23a355434a2490eb2f680849",
+      "sha256": "19c12fda06dd299e4e56b8da6d2e27ba34fbacb6fbdc3e24a8802b947d2e374b",
+      "size_bytes": 12061
+    },
+    {
+      "filename": "paper.md",
+      "relative_path": "paper/joss/paper.md",
+      "md5": "2845f67cf23a9344ab272d49c4d67731",
+      "sha256": "8f012f3efab0dc23bcf2cb4760110386f878f4ceb781754ddbe2bdffc8fb3e34",
+      "size_bytes": 5524
+    },
+    {
+      "filename": "paper.bib",
+      "relative_path": "paper/joss/paper.bib",
+      "md5": "a31590da2094fa70f47283b3eb42f634",
+      "sha256": "f313d84e291e7988381a617cd219d4b43e20e4f22abf9dfd1acad48903a881b8",
+      "size_bytes": 2727
+    },
+    {
+      "filename": "AsimovElenchusSpec.lean",
+      "relative_path": "lean4/AsimovElenchusSpec.lean",
+      "md5": "91f68a3232e13fb69d4285ae62ac5d24",
+      "sha256": "5b6adddc6ebee9b781d250f284212689cfcf57b8328475fdcede975173310bb9",
+      "size_bytes": 30073
+    },
+    {
+      "filename": "MANIFESTO.md",
+      "relative_path": "MANIFESTO.md",
+      "md5": "1e258bc4a01296f7bb8642d510eaeb45",
+      "sha256": "54932d56a40cf78fc34ae23274fc7e9e98a3802861db227371bf3c9a30bc4d68",
+      "size_bytes": 31467
+    },
+    {
+      "filename": "POC_VALIDATION_REPORT.md",
+      "relative_path": "docs/POC_VALIDATION_REPORT.md",
+      "md5": "1cd550f9320df86f5684d1a7603cdfa0",
+      "sha256": "b8fda87cfb7601cf4607ab8ddf460a50b5854eb828e96391a04beae289195448",
+      "size_bytes": 14971
+    },
+    {
+      "filename": "AEGIS-CN-01.json",
+      "relative_path": "prereg/AEGIS-CN-01.json",
+      "md5": "2323e08b60a2af272b2952377b3653e1",
+      "sha256": "f1d7f277ca8699fc260a320753b01e7e86d506ce594f0e03c0546a260e5731e7",
+      "size_bytes": 9529
+    },
+    {
+      "filename": "AEGIS-CN-02.json",
+      "relative_path": "prereg/AEGIS-CN-02.json",
+      "md5": "55a2d96f85a09179f943779bdde8d1ca",
+      "sha256": "03958a978f8a73396d8685b21c904a63ebca31237285d44898546aefb54fafae",
+      "size_bytes": 10327
+    },
+    {
+      "filename": "aegis_cn01_receipt.json",
+      "relative_path": "artifacts/aegis_cn01_receipt.json",
+      "md5": "4b0fb4a4d2195a6fc3083aeb15f04897",
+      "sha256": "71fe1ffc928b9a8e42411e6b22ad11e7e2073895f319be09df35a74ecab12b64",
+      "size_bytes": 6504
+    },
+    {
+      "filename": "aegis_cn02_receipt.json",
+      "relative_path": "artifacts/aegis_cn02_receipt.json",
+      "md5": "70dec09dd9332611e75ac802cba6b94d",
+      "sha256": "999c00bd56221bdd02a46a11881b1759c3b86b2bd281abccb37ebf8bbccde507",
+      "size_bytes": 8004
+    }
+  ],
+  "publish_command_after_v2_review": "python3 scripts/publish_aegis_jepa_x_zenodo.py --deposition-id 25713181 --publish",
+  "written_utc": "2026-12-28T10:41:24Z"
+}

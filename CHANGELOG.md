@@ -2,6 +2,14 @@
 
 Toutes les évolutions notables de ce projet sont consignées dans ce fichier conformément à la discipline de pré-enregistrement ANSE / Elenchus.
 
+## [1.1.0] — 2026-12-28
+
+### Added
+- **Article scientifique Zenodo & Prépublication Revues en LaTeX et PDF** ([`paper/aegis_jepa_x_preprint/aegis_jepa_x_preprint.tex`](paper/aegis_jepa_x_preprint/aegis_jepa_x_preprint.tex), [`aegis_jepa_x_preprint.pdf`](paper/aegis_jepa_x_preprint/aegis_jepa_x_preprint.pdf)) : monographie scientifique complète (diagrammes vectoriels TikZ, 6 expériences de pensée `EP-1`–`EP-6`, inventaire axiomatique des 25 théorèmes Lean 4, résultat négatif et résolution isométrique $E_8$ dans $\ker(V_0)$, campagnes pré-enregistrées `CN-1`–`CN-7`, divulgation transparente IA COPE/JOSS/TMLR/JAIR et commutateur double-aveugle `\tmlranontrue`).
+- **Dossier de soumission aux revues *Diamond Open Access* (`0 $` APC)** ([`paper/aegis_jepa_x_preprint/JOURNAL_SUBMISSION_DOSSIER.md`](paper/aegis_jepa_x_preprint/JOURNAL_SUBMISSION_DOSSIER.md)) : sélection vérifiée (`TMLR`, `JAIR`, `LMCS / Episciences`, `JMLR`, `JOSS`), conformité IA 2026 et *cover letters* prêtes à l'emploi.
+- **Article compagnon logiciel `JOSS` (`0 $` APC)** ([`paper/joss/paper.md`](paper/joss/paper.md), [`paper/joss/paper.bib`](paper/joss/paper.bib)) incluant la section obligatoire `AI Usage Disclosure` (politique JOSS janvier 2026).
+- **Outil de dépôt brouillon & publication Zenodo gouvernée sous `H-PUB`** ([`scripts/publish_aegis_jepa_x_zenodo.py`](scripts/publish_aegis_jepa_x_zenodo.py)) : création du brouillon Zenodo avec pré-réservation DOI, compilation PDF double passe, vérification MD5 distante et publication bloquée par défaut jusqu'à validation croisée V2 `AgoraSwarmHermes`.
+
 ## [1.0.2] — 2026-12-27
 
 ### Added
