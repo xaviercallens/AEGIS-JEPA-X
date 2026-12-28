@@ -10,37 +10,37 @@
     {
       "filename": "aegis_jepa_x_preprint.pdf",
       "relative_path": "paper/aegis_jepa_x_preprint/aegis_jepa_x_preprint.pdf",
-      "md5": "3e280ea5a90dcdbdb7b3b8f546c234b4",
-      "sha256": "50fbc8534d3d1769d15fe6c04876e746eb79a08dfe78339e184ccdeb0ca9926d",
-      "size_bytes": 743955
+      "md5": "418e9f0f19af92772f0fed1c9e65577b",
+      "sha256": "998a806b2110faa30a4763fd9884e4edabb51004674a93a1360afd3a88d1ad3f",
+      "size_bytes": 771035
     },
     {
       "filename": "aegis_jepa_x_preprint.tex",
       "relative_path": "paper/aegis_jepa_x_preprint/aegis_jepa_x_preprint.tex",
-      "md5": "72751e662254c99a28e1dd063ff1fe5b",
-      "sha256": "98afb9125fabba0d3b6c47c3983c8ce29dda0d311919ab801ac62db9f68dde3f",
-      "size_bytes": 73107
+      "md5": "d2d4d4810a408e0c574dfa7867227054",
+      "sha256": "2672a119bebbbec155ecd5128814c2e708a7d417c437294ef34e572075b08b0f",
+      "size_bytes": 77758
     },
     {
       "filename": "JOURNAL_SUBMISSION_DOSSIER.md",
       "relative_path": "paper/aegis_jepa_x_preprint/JOURNAL_SUBMISSION_DOSSIER.md",
-      "md5": "6395afdd23a355434a2490eb2f680849",
-      "sha256": "19c12fda06dd299e4e56b8da6d2e27ba34fbacb6fbdc3e24a8802b947d2e374b",
-      "size_bytes": 12061
+      "md5": "b80bc7bbd803d90637b9426d55e35e46",
+      "sha256": "a9dc0f152c71fc0adf8b12bda3eaac88482d25f97bdd25b53875c4c88fe45bde",
+      "size_bytes": 12057
     },
     {
       "filename": "paper.md",
       "relative_path": "paper/joss/paper.md",
-      "md5": "2845f67cf23a9344ab272d49c4d67731",
-      "sha256": "8f012f3efab0dc23bcf2cb4760110386f878f4ceb781754ddbe2bdffc8fb3e34",
-      "size_bytes": 5524
+      "md5": "dc7bde2650d9632150bd14c408e1c9a8",
+      "sha256": "c8337b9eff4e6b8618c1142e20680c47d774c6332aa69a2046c38c32a808f0be",
+      "size_bytes": 6364
     },
     {
       "filename": "paper.bib",
       "relative_path": "paper/joss/paper.bib",
-      "md5": "a31590da2094fa70f47283b3eb42f634",
-      "sha256": "f313d84e291e7988381a617cd219d4b43e20e4f22abf9dfd1acad48903a881b8",
-      "size_bytes": 2727
+      "md5": "dbc5e1efb71f4053f5af1cb641325551",
+      "sha256": "91e52d01d83a6f619991557d051a39e45d4990cdd5fec7e19cac72d0aa558842",
+      "size_bytes": 4533
     },
     {
       "filename": "AsimovElenchusSpec.lean",
@@ -59,9 +59,9 @@
     {
       "filename": "POC_VALIDATION_REPORT.md",
       "relative_path": "docs/POC_VALIDATION_REPORT.md",
-      "md5": "1cd550f9320df86f5684d1a7603cdfa0",
-      "sha256": "b8fda87cfb7601cf4607ab8ddf460a50b5854eb828e96391a04beae289195448",
-      "size_bytes": 14971
+      "md5": "3519328890b1d846ad0aae1c82081218",
+      "sha256": "1f8d8a0187c01c40ad14ddd575177673fb2264778614b8faedce65dc89c4119e",
+      "size_bytes": 15661
     },
     {
       "filename": "AEGIS-CN-01.json",
@@ -93,5 +93,5 @@
     }
   ],
   "publish_command_after_v2_review": "python3 scripts/publish_aegis_jepa_x_zenodo.py --deposition-id 25713181 --publish",
-  "written_utc": "2026-12-28T10:41:24Z"
+  "written_utc": "2026-12-28T17:35:34Z"
 }

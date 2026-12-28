@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "AEGIS-JEPA-X: Exocortex Neuro-Symbolique Complémentaire aux LLM pour un Alignement Constitutionnel d'Inspiration Asimovienne"
+title: "AEGIS-JEPA-X: A Neuro-Symbolic Constitutional Exocortex Complementary to LLMs for Asimov-Inspired Alignment"
 message: "If you use AEGIS-JEPA-X or its Lean 4 constitutional specification (AsimovElenchusSpec.lean), please cite AEGIS-JEPA-X together with Project HiveMind and rusty-SUNDIALS."
 type: software
 authors:
@@ -10,8 +10,9 @@ authors:
 repository-code: "https://github.com/xaviercallens/AEGIS-JEPA-X"
 url: "https://github.com/xaviercallens/AEGIS-JEPA-X"
 license: AGPL-3.0-or-later
-version: 1.1.0
+version: 1.0.2
 date-released: "2026-12-28"
+notes: "Companion scientific preprint staged on Zenodo (pre-reserved Draft DOI: 10.5281/zenodo.25713181, awaiting AgoraSwarmHermes cross-model verification)."
 keywords:
   - neuro-symbolic-ai
   - constitutional-alignment
@@ -27,14 +28,14 @@ keywords:
   - project-hivemind
 references:
   - type: software
-    title: "Project HiveMind: Decentralized Consumer-GPU Sparse Mixture-of-Experts & Outer-Loop DiLoCo Swarm"
+    title: "Project HiveMind: A System Design for Decentralized Sparse Mixture-of-Experts Training with DiLoCo-Style Outer Optimization on 8 GB Consumer GPUs"
     authors:
       - family-names: Callens
         given-names: Xavier
     year: 2026
-    version: "4.4.0"
+    version: "4.5.1"
     url: "https://github.com/xaviercallens/HiveMind"
-    doi: "10.5281/zenodo.24553269"
+    doi: "10.5281/zenodo.24682681"
   - type: software
     title: "rusty-SUNDIALS: Formally Verified Scientific Machine Learning Engine for Exascale Physics and Planetary Carbon Capture"
     authors:

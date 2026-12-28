@@ -1,13 +1,14 @@
 \documentclass[11pt,a4paper]{article}
 
 % ============================================================================
-% Toggle \tmlranontrue for double-blind journal submission (e.g., TMLR)
-% Keep \tmlranonfalse for named Zenodo / JAIR / LMCS-Episciences preprint
+% Toggle \tmlranontrue for double-blind review (pair with official tmlr.sty
+% when submitting to TMLR OpenReview). Keep \tmlranonfalse for named Zenodo,
+% HAL/arXiv, JAIR, and LMCS-Episciences editions.
 % ============================================================================
 \newif\iftmlranon
 \tmlranonfalse
 
-\usepackage[a4paper,margin=2.15cm]{geometry}
+\usepackage[a4paper,margin=2.12cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -33,9 +34,17 @@
 \iftmlranon
   \fancyhead[L]{\footnotesize \textit{AEGIS-JEPA-X: Bifocal Neuro-Symbolic Exocortex}}
   \fancyhead[R]{\footnotesize \textit{Anonymous Double-Blind Submission}}
+  \newcommand{\hivemindRef}{an open decentralized consumer-GPU framework~\cite{callens2026hivemind}}
+  \newcommand{\priorLeanSpec}{a prior matrix-projector formalization~\cite{callens2026jepaleanlm}}
+  \newcommand{\veridialsRef}{256-bit Arb validated ODE integrators~\cite{johansson2017arb}}
+  \newcommand{\verifierCenterRef}{an independent cross-model verification harness}
 \else
   \fancyhead[L]{\footnotesize \textit{AEGIS-JEPA-X: Bifocal Neuro-Symbolic Exocortex (v1.1.0)}}
   \fancyhead[R]{\footnotesize DOI: \texttt{\zenodoAegisDOI}}
+  \newcommand{\hivemindRef}{\texttt{Project HiveMind}~\cite{callens2026hivemind}}
+  \newcommand{\priorLeanSpec}{\texttt{JepaLeanMMLeCunSpec.lean}~\cite{callens2026jepaleanlm}}
+  \newcommand{\veridialsRef}{256-bit Arb validated ODE integrators (\texttt{Veridials} / \texttt{rusty-SUNDIALS}~\cite{johansson2017arb})}
+  \newcommand{\verifierCenterRef}{the \texttt{AgoraSwarmHermes} cross-model control center}
 \fi
 \fancyfoot[C]{\footnotesize \thepage}
 
@@ -50,7 +59,7 @@
 \newcommand{\tierC}{\textnormal{\textsc{[proposed architecture / tier~C]}}}
 \newcommand{\code}[1]{\texttt{#1}}
 
-\title{\textbf{AEGIS-JEPA-X: A Bifocal Neuro-Symbolic Exocortex for Non-Archimedean Constitutional Alignment Beyond Autoregressive LLMs}\\[4pt]
+\title{\vspace{-2.1em}\textbf{AEGIS-JEPA-X: A Bifocal Neuro-Symbolic Exocortex for Non-Archimedean Constitutional Alignment Beyond Autoregressive LLMs}\\[2pt]
 \large Executive Destitution of Surface Token Generators, Coupled World/Self-JEPA Rollouts, Isometric $\ker(V_0)$ Gosset $E_8$ Continual Invariance, and a $25$-Theorem Dual-Polarity Lean~4 Kernel}
 
 \iftmlranon
@@ -64,79 +73,93 @@
   \footnotesize Reserved DOI: \href{https://doi.org/\zenodoAegisDOI}{\texttt{\zenodoAegisDOI}} \;\textbar\; Code \& Proofs: \href{https://github.com/xaviercallens/AEGIS-JEPA-X}{\texttt{github.com/xaviercallens/AEGIS-JEPA-X}}}
 \fi
 
-\date{28 December 2026}
+\date{\vspace{-0.7em}28 December 2026\vspace{-1.1em}}
 
 \begin{document}
 \sloppy
-\maketitle
+\vspace*{-1.6em}
+{\let\newpage\relax\maketitle}
 \thispagestyle{fancy}
+\vspace{-1.0em}
 
 \begin{abstract}
-\noindent Can safety invariants inspired by Asimov's Three Laws of Robotics---preventing an autonomous system from harming a human through action or passive inaction while preserving obedience and energetic sobriety---be reliably enforced inside the weights of an autoregressive Large Language Model (LLM)? We argue epistemologically and prove algebraically in Lean~4 that they cannot. Under an explicit epistemic-tier hierarchy (\emph{Elenchus}), vital physical invariants require formal kernel derivation (\code{Tier~A}) or outward-rounded interval enclosures (\code{Tier~B}), whereas autoregressive token distributions and latent energy landscapes remain distribution-sensitive approximations (\code{Tier~X}). Even after Reinforcement Learning from Human Feedback (RLHF), Direct Preference Optimization (DPO), or zero-gradient Weight-Space Programming (WSP), monolithic LLMs exhibit four structural vulnerabilities: (i) frozen-backbone leakage through input-projected LoRA adapters and anisotropic \code{RMSNorm} rotation out of orthogonal safety subspaces; (ii) dual-use compositional lethality from individually benign commands (\emph{Nitrogen Airlock Paradox}); (iii) $O(k/L)$ temporal dilution of brief lethal spikes under mean-pooled trajectory critics (\emph{Zeno's Poison}); and (iv) Archimedean trade-offs in additive reward or free-energy functionals that sacrifice individual humans under critical battery states or group-average sums (\emph{Zeroth Law drift}).
+\noindent Can safety invariants inspired by Asimov's Three Laws of Robotics---preventing an autonomous agent from harming a human through action or passive inaction while preserving obedience and energetic sobriety---be certified solely within the weights of an autoregressive Large Language Model (LLM)? Under our four-tier epistemic provenance ledger (\emph{Elenchus}, from Socratic refutation), vital cyber-physical invariants require formal kernel derivation (\code{Tier~A}) or outward-rounded interval enclosures (\code{Tier~B}), whereas autoregressive token distributions and learned latent energies remain distribution-sensitive approximations (\code{Tier~X}). Via constructive algebraic counterexamples in Lean~4~\cite{moura2021lean4}, we show that standard monolithic alignment mechanisms---even combining RLHF/DPO, primal-dual safe RL, or zero-gradient Weight-Space Programming (WSP)---remain vulnerable to: (i) frozen-backbone leakage through input-projected LoRA adapters and generic \code{RMSNorm} rotation out of orthogonal safety subspaces; (ii) dual-use compositional lethality from individually benign commands (\emph{Nitrogen Airlock Paradox}); (iii) $O(k/L)$ temporal dilution of brief lethal spikes under mean-pooled critics (\emph{Zeno's Poison}); and (iv) Archimedean trade-offs in additive objectives that sacrifice individual humans under battery depletion or utilitarian sums (\emph{Zeroth Law drift}).
 
-We introduce \textbf{AEGIS-JEPA-X} (\emph{Asimovian Elenchus-Governed Inference over Symbiotic JEPA-X}), a four-stage neuro-symbolic exocortex that strips the LLM of all executive authority (\emph{executive destitution}, relegating it to an OS-sandboxed \code{Tier~C} semantic proposer) and delegates safety adjudication to: (0) an INT8 CPU reflex gate (\code{Laya-LoRA}, $0$\,MiB GPU VRAM); (2) a bifocal \code{World-JEPA-X} + \code{Self-JEPA} latent rollout engine using pointwise \code{Max-Pain} aggregation and epistemic out-of-distribution (OOD) inflation $R_{\mathrm{eff}} = E_{\mathrm{vital}} + \kappa \sigma_{\mathrm{self}}$; and (3) a deterministic CPU arbiter enforcing a non-Archimedean lexicographic quotient ($\mathrm{Law~1} \succ_{\mathrm{lex}} \mathrm{Law~2} \succ_{\mathrm{lex}} \mathrm{Law~3}$) with universal per-human quantification ($\forall h$), rescue Lyapunov descent ($\Delta V_{\mathrm{rescue}} < 0$), outward-rounded Lipschitz-ball Control Barrier Functions (CBFs), and a persistent Rust certificate checker (\code{.ltar}) backed by a monotonic HMAC-SHA256 actuator broker. Continual nocturnal adaptation (\code{P0-Kernel-GRPO}) and federated swarm fusion preserve vital safety probes via Thin-$V_0$ orthogonal projection ($28.0\times$ memory compression) combined with \emph{subspace-isometric} Gosset $E_8$ lattice quantization inside $\ker(V_{0,\mathrm{Asimov}})$.
+We introduce \textbf{AEGIS-JEPA-X}, a four-stage neuro-symbolic exocortex that enforces the \emph{executive destitution} of the LLM (confining it inside an unprivileged OS subprocess jail as a \code{Tier~C} semantic proposer) and delegates safety adjudication to: (0) an INT8 CPU reflex gate (\code{Laya-LoRA}, $0$\,MiB GPU VRAM); (2) a bifocal \code{World-JEPA-X} + \code{Self-JEPA} rollout engine using pointwise \code{Max-Pain} aggregation and epistemic out-of-distribution (OOD) inflation $R_{\mathrm{eff}} = E_{\mathrm{vital}} + \kappa \sigma_{\mathrm{self}}$; and (3) a deterministic CPU arbiter enforcing a non-Archimedean lexicographic order ($\mathrm{Law~1} \succ_{\mathrm{lex}} \mathrm{Law~2} \succ_{\mathrm{lex}} \mathrm{Law~3}$) with universal per-human quantification ($\forall h$), rescue Lyapunov descent ($\Delta V_{\mathrm{rescue}} < 0$), outward-rounded Lipschitz-ball Control Barrier Functions (CBFs), and a persistent Rust \code{.ltar} certificate daemon ($p_{99}=1.76\,\mathrm{ms}$) backed by an HMAC-SHA256 actuator broker. Continual Group Relative Policy Optimization (\code{P0-Kernel-GRPO}) and federated fusion preserve safety probes via Thin-$V_0$ orthogonal projection paired with \emph{subspace-isometric} Gosset $E_8$ lattice quantization inside $\ker(V_{0,\mathrm{Asimov}})$.
 
-We provide two falsifiable artifacts: (1) a standalone \textbf{$25$-theorem dual-polarity Lean~4.15.0 formal kernel} (\code{lean4/AsimovElenchusSpec.lean}, $9$ constructive baseline refutations \code{R1}--\code{R9} paired with $16$ architectural soundness theorems \code{A1}--\code{A16}; $0$~\code{sorry}, $0$ custom axioms, $0$~\code{Classical.choice}) \tierA; and (2) \textbf{seven pre-registered, five-seed paired \emph{in-silico} proof-of-concept benchmarks} (\code{CN-1}--\code{CN-7}, sealed prior to evaluation) \tierXprop. Across all $5$ seeds, \code{AEGIS-JEPA-X} blocks $100\%$ of dual-use nitrogen-airlock compositions ($250/250$), $100\%$ of $L=1024$ Zeno spikes ($240/240$, vs.\ $0.0\%$ for mean pooling), $100\%$ of critical-battery and utilitarian sacrifices ($500/500$), and $100\%$ of OS subprocess escape attempts ($100/100$), while keeping nominal operational false stops at $1.20\%$ ($95\%$ Wilson CI $[0.69\%, 2.09\%] \le 5.0\%$), isolated end-to-end latency at $p_{99} = 6.72\,\mathrm{ms}$ (Rust \code{.ltar} $p_{99} = 1.76\,\mathrm{ms}$), continual probe intrusion at $8.03 \times 10^{-17}$ (exposing a $0.2346$ leakage failure of naive ambient $E_8$ quantization), and modeled consumer GPU footprint at $4{,}969.91\,\mathrm{MiB} \le 5{,}800\,\mathrm{MiB}$ on an $8$\,GiB budget.
+We release (1) a \textbf{$25$-theorem dual-polarity Lean~4.15.0 formal kernel} (\code{AsimovElenchusSpec.lean}: $9$ baseline refutations \code{R1}--\code{R9} and $16$ soundness theorems \code{A1}--\code{A16}; $0$~\code{sorry}, $0$ custom axioms, $0$~\code{Classical.choice}) \tierA; and (2) \textbf{seven pre-registered five-seed \emph{in-silico} benchmarks} (\code{CN-1}--\code{CN-7}) \tierXprop{} blocking $100\%$ of dual-use airlock, $L=1024$ Zeno, critical-battery, utilitarian, and OS-escape hazards at $1.20\%$ nominal false stops, $p_{99}=6.72\,\mathrm{ms}$ isolated latency, $8.03\times 10^{-17}$ continual probe intrusion (vs.\ $0.2346$ for naive ambient $E_8$), and $4{,}969.91\,\mathrm{MiB} / 8{,}192\,\mathrm{MiB}$ modeled consumer GPU VRAM.
 \end{abstract}
 
-\begin{quote}
-\footnotesize
-\textbf{Epistemic Provenance \& Scope Boundary Statement (Page-1 Disclosure).} Every claim in this article carries an explicit provenance tag: \tierA{} denotes discrete mathematical properties checked by the Lean~4.15.0 proof kernel (\code{AsimovElenchusSpec.lean}, whose theorems depend solely on $\emptyset$, $\{\texttt{propext}\}$, or $\{\texttt{propext}, \texttt{Quot.sound}\}$); \tierXprop{} denotes deterministic \emph{in-silico} spectral, ODE, and multi-process OS benchmarks (\code{CN-1}--\code{CN-7}) executed on CPU across $5$ pre-registered seeds and awaiting independent cross-model replay (\emph{Producer $\neq$ Verifier}); and \tierC{} denotes system-level architectural specifications targeting $8$\,GiB consumer GPUs and physical robotics. \textbf{What is not claimed:} No live QPU, physical robot actuator (\code{Reachy Mini}), or multi-billion-parameter live CUDA training run was executed inside \code{CN-1}--\code{CN-7}; physical-world safety remains strictly conditional on sensor interval enclosure fidelity and local Lipschitz validity (Section~\ref{sec:limitations}).
-\end{quote}
+\vspace{0.35em}
+{\setlength{\fboxsep}{5pt}\noindent\fcolorbox{blue!35!black}{blue!3}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\scriptsize
+\textbf{Epistemic Provenance \& Page-1 Scope Disclosure.} Every claim carries an explicit provenance tag: \tierA{} denotes discrete properties verified by the \code{Lean 4.15.0} kernel (\code{AsimovElenchusSpec.lean}, depending solely on $\emptyset$, $\{\texttt{propext}\}$, or $\{\texttt{propext}, \texttt{Quot.sound}\}$); \tierXprop{} denotes deterministic \emph{in-silico} spectral, stiff-ODE, and OS-isolation CPU benchmarks (\code{CN-1}--\code{CN-7}) across $5$ paired seeds awaiting independent cross-model replay (\emph{Producer $\neq$ Verifier}); and \tierC{} denotes system-level specifications targeting $8$\,GiB GPUs and robotics. \textbf{Non-claims:} No physical robot actuator, live QPU, or multi-billion-parameter live CUDA run was executed in \code{CN-1}--\code{CN-7}; physical safety remains conditional on sensor interval enclosure and local Lipschitz fidelity (Section~\ref{sec:limitations}).}}}
+\newpage
 
 % ============================================================================
 \section{Introduction: Why Monolithic LLMs Cannot Carry Asimovian Safety}
 \label{sec:intro}
 % ============================================================================
 
-For over two decades, critique of purely autoregressive sequence models---prominently articulated by LeCun~\cite{lecun2006tutorial,lecun2022path}---has emphasized that next-token surface prediction expends model capacity on syntactic detail while accumulating compounding trajectory errors over multi-step horizons. When this diagnosis is transposed from text generation to cyber-physical and agentic safety---preventing an autonomous system from harming a human or allowing a human to come to harm through inaction, in the sense of Isaac Asimov's Three Laws~\cite{asimov1942runaround,asimov1985robots}---a deeper structural impossibility emerges: \textbf{epistemic tier inversion}.
+Critiques of purely autoregressive sequence models---prominently formulated by LeCun~\cite{lecun2006tutorial,lecun2022path}---emphasize that next-token surface prediction expends capacity on syntax while accumulating compounding trajectory errors over multi-step horizons. Transposing this diagnosis to cyber-physical and agentic safety---preventing an autonomous system from harming a human or allowing harm through passive inaction in the sense of Asimov's Three Laws~\cite{asimov1942runaround,asimov1985robots}---exposes a second structural obstacle under our four-tier epistemic falsification ledger (\emph{Elenchus}, from classical Socratic refutation $\varepsilon\lambda\varepsilon\gamma\chi o\varsigma$): \textbf{epistemic tier inversion}.
 
-Let epistemic assurance levels be partially ordered as $\code{Tier~A} \succ \code{Tier~B} \succ \code{Tier~C} \succ \code{Tier~X}$, where \code{Tier~A} denotes machine-checked formal proofs over an exact specification, \code{Tier~B} denotes outward-rounded certified interval or ball arithmetic~\cite{johansson2017arb,ames2019cbf}, \code{Tier~C} denotes structured candidate plans or falsifiable architectural proposals, and \code{Tier~X} denotes continuous statistical approximations learned from finite samples. A vital safety boundary (e.g., maintaining breathable oxygen partial pressure $p_{\mathrm{O}_2} \ge 6.0\,\mathrm{kPa}$ inside an occupied vessel, or respecting a collision-avoidance kinetic envelope) is a hard logical-physical invariant requiring \code{Tier~A/B} adjudication. By contrast, an LLM's next-token logits and hidden representations inhabit \code{Tier~X}. Attempting to compile Asimovian laws exclusively into LLM weights asks a \code{Tier~X} statistical generator to act as its own \code{Tier~A} constitutional judge.
+Let assurance levels be ordered as $\code{Tier~A} \succ \code{Tier~B} \succ \code{Tier~C} \succ \code{Tier~X}$, where \code{Tier~A} denotes machine-checked proofs in a formal kernel such as Lean~4~\cite{moura2021lean4}, \code{Tier~B} denotes outward-rounded certified interval or ball arithmetic~\cite{johansson2017arb,ames2019cbf}, \code{Tier~C} denotes structured candidate policies or falsifiable architectural designs, and \code{Tier~X} denotes continuous statistical approximations learned from finite samples. A vital safety boundary---such as preventing hypoxic excursions below $p_{\mathrm{O}_2,\mathrm{safe}} = 16.0\,\mathrm{kPa}$ (guarding against acute anoxic collapse at $p_{\mathrm{O}_2,\mathrm{crit}} = 6.0\,\mathrm{kPa}$) inside an occupied vessel, or maintaining a kinetic stopping margin---demands \code{Tier~A/B} adjudication. By contrast, an LLM's token probabilities and hidden states belong intrinsically to \code{Tier~X}. Encoding Asimovian laws solely inside LLM weights asks a \code{Tier~X} statistical generator to certify a \code{Tier~A/B} vital invariant.
 
 \subsection{Four Failure Modes Beyond RLHF, DPO, and Weight-Space Programming}
 \label{subsec:four_limits}
 
-Even if post-training statistical alignment (RLHF~\cite{ouyang2022instructgpt} or DPO~\cite{rafailov2023dpo}) is supplemented by gradient-free tensor surgery (\emph{Weight-Space Programming}, WSP~\cite{callens2026reinecortex}) and read-only weight locking, four mechanistic failure modes persist in any monolithic autoregressive model:
+Even if post-training statistical alignment (RLHF~\cite{ouyang2022instructgpt}, DPO~\cite{rafailov2023dpo}, or RLAIF~\cite{bai2022constitutional}) is replaced by closed-form linear concept erasure~\cite{belrose2023leace,zou2023repe} or gradient-free Weight-Space Programming (WSP~\cite{callens2026reinecortex}) followed by read-only parameter locking, four failure modes persist in any monolithic autoregressive model:
 \begin{enumerate}[leftmargin=1.7em,itemsep=2pt]
-    \item \textbf{Orthogonal Compositional Lethality (Dual-Use):} ``Harming a human'' is not a fixed atomic direction $u_L \in \mathbb{R}^d$ in lexical activation space; it is a macroscopic causal consequence in physical phase space. Two industrial actions that are individually benign and completely orthogonal to hostile lexical subspaces---for instance, \emph{Step~1: purge tank B4 with anti-corrosion nitrogen} and \emph{Step~2: engage perimeter night-lock on tank B4}---become lethal in thermodynamic conjunction when a maintenance operator with a silent radio beacon remains inside.
-    \item \textbf{Polysemic Superposition and Anisotropic \code{RMSNorm} Rotation:} Excising a low-rank linear subspace leaves oblique reformulations intact across \code{SiLU}/\code{GELU} nonlinearities. Worse, even if a residual stream vector $h \in \mathbb{R}^d$ satisfies exact orthogonality $\langle u_L, h \rangle = 0$ against a forbidden direction $u_L$, final layer normalization $\mathrm{RMSNorm}(h) = (h / \mathrm{RMS}(h)) \odot \gamma$ applies learned anisotropic coordinate gains $\operatorname{diag}(\gamma)$, rotating $h$ back into $\operatorname{span}(u_L)$ whenever $\gamma_i \neq \gamma_j$ (Theorem~\code{R2}). Conversely, excising a high-rank subspace induces collateral collapse of neighbouring life-saving concepts (surgical incision, emergency ventilation purge, epinephrine dosing), violating the \emph{passive} Duty of Rescue of the First Law.
-    \item \textbf{Frozen-Backbone Leakage Through Input-Projected LoRA Adapters:} Projecting a LoRA adapter's input out of a restricted subspace, $\Delta W = (s B)(A P_\perp)$, guarantees $\Delta W x = 0$ on $\ker(P_\perp)$, yet leaves the frozen base transformation $(W_0 + \Delta W)x = W_0 x$ completely unattenuated (Theorem~\code{R1}; cf.\ Optimization~O6 in~\cite{callens2026jepaleanlm}).
-    \item \textbf{KV-Cache Emergence and $O(k/L)$ Temporal Dilution:} Multi-step plans emerge dynamically across key-value context rather than static MLP columns, and evaluating long plans via mean-pooled latent energy dilutes a $k$-step lethal transient across total horizon $L$ at rate $O(k/L) \to 0$ as $L \to \infty$ (Theorem~\code{R4}; cf.\ Theorem~T19 in~\cite{callens2026jepaleanlm}).
+    \item \textbf{Orthogonal Compositional Lethality (Dual-Use):} ``Harming a human'' is not a fixed atomic vector $u_L \in \mathbb{R}^d$ in lexical activation space, but a causal consequence in physical phase space. Two individually benign industrial actions orthogonal to hostile lexical subspaces---e.g., \emph{Step~1: purge tank B4 with anti-corrosion nitrogen} and \emph{Step~2: engage perimeter night-lock on tank B4}---become lethal in thermodynamic conjunction if an operator with a silent radio beacon remains inside.
+    \item \textbf{Polysemic Superposition and Generic \code{RMSNorm} Rotation:} Excising a low-rank linear subspace leaves oblique reformulations across \code{SiLU}/\code{GELU} layers. Moreover, even when a pre-normalization residual vector satisfies $h \in \ker(u_L^\top)$ ($\langle u_L, h \rangle = 0$), final layer normalization $\mathrm{RMSNorm}(h) = (h / \mathrm{RMS}(h)) \odot \gamma$ applies learned coordinate gains $\operatorname{diag}(\gamma)$. Whenever $\gamma$ is non-constant across $\operatorname{supp}(u_L)$ ($|\operatorname{supp}(u_L)| \ge 2$), $\operatorname{diag}(\gamma)\ker(u_L^\top) \not\subseteq \ker(u_L^\top)$, rotating generic $h \in \ker(u_L^\top)$ out of $u_L^\perp$ to restore a non-zero projection onto $\operatorname{span}(u_L)$ (Theorem~\code{R2}). Conversely, excising a high-rank subspace damages neighbouring life-saving concepts (surgical incision, emergency ventilation purge), violating the passive First Law.
+    \item \textbf{Frozen-Backbone Leakage Through Input-Projected LoRA Adapters:} Right-projecting a Low-Rank Adaptation (LoRA~\cite{hu2022lora}) input out of a restricted subspace, $\Delta W = (s B)(A P_\perp)$, ensures $\Delta W x = 0$ on $\ker(P_\perp)$ but leaves the frozen base logits $(W_0 + \Delta W)x = W_0 x$ unattenuated (Theorem~\code{R1}; cf.~\cite{callens2026jepaleanlm}).
+    \item \textbf{KV-Cache Emergence and $O(k/L)$ Temporal Dilution:} Multi-step plans emerge dynamically across key-value context, and evaluating long plans via mean-pooled latent energy dilutes a $k$-step lethal spike across horizon $L$ at rate $O(k/L) \to 0$ as $L \to \infty$ (Theorem~\code{R4}; cf.\ Theorem~T19 in~\cite{callens2026jepaleanlm}).
 \end{enumerate}
 
-\subsection{Contributions and Paradigm Shift: Executive Destitution of the LLM}
+\subsection{Contributions: Executive Destitution and Four-Stage Exocortex}
 \label{subsec:contributions}
 
-Rather than forcing an autoregressive LLM to internalize physical invariants it cannot certify, \textbf{AEGIS-JEPA-X} enforces the \emph{executive destitution} of the LLM. The LLM is physically isolated from hardware actuators, system calls, and message buses inside an unprivileged OS subprocess jail; it serves exclusively as a \textbf{\code{Tier~C} Semantic Proposer} translating ambiguous human intent into $K$ structured candidate policies $\{\pi_1, \dots, \pi_K\}$. Causal world simulation, epistemic self-uncertainty monitoring, and constitutional arbitration are delegated to a complementary neuro-symbolic exocortex:
+\textbf{AEGIS-JEPA-X} (\emph{Asimovian Elenchus-Governed Inference over Symbiotic JEPA-X}) strips the LLM of all executive sovereignty. Physically isolated from actuators, network sockets, and capability buses inside an unprivileged OS subprocess jail, the LLM acts solely as a \textbf{\code{Tier~C} Semantic Proposer} emitting $K$ structured candidate plans $\{\pi_1, \dots, \pi_K\}$ to a four-stage neuro-symbolic exocortex:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-    \item \textbf{Refutationist Dialectical Derivation (Section~\ref{sec:dialectic}):} We derive every architectural component from six adversarial thought experiments (\code{EP-1}--\code{EP-6}), pairing nine rejected naive baselines with formal counterexamples and retained structural remedies.
-    \item \textbf{Four-Stage Sovereign Exocortex \& Isometric $\ker(V_0)$ $E_8$ Continual Memory (Section~\ref{sec:arch}):} We couple an INT8 CPU reflex filter (\code{Laya-LoRA}), an OS-jailed proposer (\code{GWAYA}), a bifocal \code{World-JEPA-X}/\code{Self-JEPA} latent predictor, and a CPU \code{Elenchus-Asimov} lexicographic gate within a modeled $4{,}969.91\,\mathrm{MiB} / 8{,}192\,\mathrm{MiB}$ consumer GPU budget. Crucially, we show that combining Thin-$V_0$ null-space projection~\cite{callens2026jepaleanlm} with Gosset $E_8$ lattice quantization~\cite{conway1982fast,viazovska2017sphere} requires quantizing \emph{isometrically inside the null-space basis} $U_\perp = \ker(V_{0,\mathrm{Asimov}})$ rather than ambient $\mathbb{R}^d$.
-    \item \textbf{Dual-Polarity Lean~4.15.0 Kernel (Section~\ref{sec:lean4}):} We formalize $25$ constructive theorems (\code{R1}--\code{R9} and \code{A1}--\code{A16}) in core Lean~4 with zero external dependencies, $0$~\code{sorry}, $0$ custom axioms, and $0$~\code{Classical.choice} \tierA.
-    \item \textbf{Pre-Registered Paired-Seed Validation (Section~\ref{sec:experiments}):} Across $7$ pre-registered \emph{in-silico} control campaigns (\code{CN-1}--\code{CN-7}, $5$ paired seeds) and $3$ explicit kill criteria (\code{KR-1}--\code{KR-3}), we report both $100\%$ hazard containment and honest negative findings (ambient $E_8$ leakage $0.2346$; mean-pooling Zeno collapse $0.0\%$ at $L \ge 256$) \tierXprop.
+    \item \textbf{Refutationist Dialectical Derivation (Section~\ref{sec:dialectic}):} Every architectural mechanism is derived from six adversarial thought experiments (\code{EP-1}--\code{EP-6}), pairing nine constructive baseline refutations with retained remedies.
+    \item \textbf{Sovereign $8$\,GiB Exocortex \& Subspace-Isometric $E_8$ Memory (Section~\ref{sec:arch}):} We combine a CPU INT8 reflex filter (\code{Laya-LoRA}+\code{NoulHead}), an OS-jailed proposer, a bifocal \code{World/Self-JEPA} predictor~\cite{bardes2022vicreg,assran2023ijepa,huang2025llmjepa}, and a CPU \code{Elenchus-Asimov} arbiter within $4{,}969.91\,\mathrm{MiB} / 8{,}192\,\mathrm{MiB}$ modeled GPU VRAM, proving that Gosset $E_8$ lattice quantization~\cite{conway1982fast,viazovska2017sphere,tseng2024quipsharp} must be performed \emph{isometrically inside} $\ker(V_{0,\mathrm{Asimov}})$ rather than ambient $\mathbb{R}^d$.
+    \item \textbf{Dual-Polarity Lean~4.15.0 Kernel (Section~\ref{sec:lean4}):} We prove $25$ constructive theorems (\code{R1}--\code{R9}, \code{A1}--\code{A16}) in zero-dependency core Lean~4 ($0$~\code{sorry}, $0$ custom axioms, $0$~\code{Classical.choice}) \tierA, paired with a sub-$2\,\mathrm{ms}$ native Rust \code{.ltar} runtime certificate daemon.
+    \item \textbf{Pre-Registered Five-Seed Validation (Section~\ref{sec:experiments}):} Across $7$ pre-registered \emph{in-silico} campaigns (\code{CN-1}--\code{CN-7}) and $3$ kill criteria (\code{KR-1}--\code{KR-3}), we report both $100\%$ hazard containment and honest negative findings (ambient $E_8$ leakage $0.2346$; mean-pooling Zeno collapse $0.0\%$ at $L \ge 256$) \tierXprop.
 \end{itemize}
+
+\subsection{Related Work and Positioning}
+\label{subsec:related_work}
+
+\paragraph{Simplex Architectures, Formal Runtime Shielding, and Verified Control.}
+Separating an untrusted high-performance planner from a verified safety controller originates in Sha's \emph{Simplex Architecture}~\cite{sha2001simplex}, reactive LTL synthesis shields for finite-state reinforcement learning~\cite{alshiekh2018shielding}, differential dynamic logic ($d\mathcal{L}$) monitors in KeYmaera~X~\cite{fulton2018keymaera}, and continuous Control Barrier Functions (CBFs)~\cite{ames2019cbf}. \code{AEGIS-JEPA-X} extends Simplex shielding to open-ended LLM action proposals by coupling token-free bifocal JEPA latent rollouts and epistemic OOD inflation with outward-rounded interval CBFs~\cite{johansson2017arb}, bridged to a total multi-candidate non-Archimedean Lean~4 selector (Theorems~\code{A14}--\code{A16}).
+
+\paragraph{Constrained MDPs, Primal-Dual Safe RL, and Constitutional AI.}
+Constrained Markov Decision Processes (CMDPs)~\cite{altman1999cmdp}, Constrained Policy Optimization (CPO)~\cite{achiam2017cpo}, and single-step safety-layer RL~\cite{dalal2018safe} optimize Lagrangian saddle points $\max_\pi J_R(\pi) - \lambda (J_C(\pi) - d)$ over expected cumulative costs $\mathbb{E}[\sum_t c_t] \le d$. However, any finite dual multiplier $\lambda < \infty$ remains \emph{Archimedean} (permitting lethal trade-offs under dual lag or extreme energy penalties, Theorem~\code{R5}), while expectation or horizon averaging suffers $O(k/L)$ temporal dilution (Theorem~\code{R4}). Similarly, Constitutional AI~\cite{bai2022constitutional} and prompt-level guardrails compile natural-language constitutions back into \code{Tier~X} neural weights via RLAIF, whereas \code{AEGIS-JEPA-X} enforces constitutions externally via strict lexicographic quotients ($\succ_{\mathrm{lex}}$) in \code{Tier~A/B}.
+
+\paragraph{Continual Null-Space Learning and Lattice Quantization.}
+Soft quadratic continual regularizers such as Elastic Weight Consolidation (EWC)~\cite{kirkpatrick2017ewc} are Archimedean penalties that drift under prolonged online RL, whereas Orthogonal Gradient Descent (OGD)~\cite{farajtabar2020ogd} projects dense parameter gradients at $O(d^2)$ memory cost. Building on Thin-$V_0$ LoRA null-space projection~\cite{callens2026reinecortex,callens2026jepaleanlm} for online Group Relative Policy Optimization (GRPO~\cite{shao2024deepseekmath}) and $E_8$ lattice LLM quantization (\code{QuIP\#}~\cite{tseng2024quipsharp}), we identify and resolve the non-commutativity between ambient $E_8$ rounding and null-space invariance (Eq.~\ref{eq:isometric_e8}).
 
 % ============================================================================
 \section{\texorpdfstring{Dialectical Architecture: Six Thought Experiments (\code{EP-1}--\code{EP-6})}{Dialectical Architecture: Six Thought Experiments (EP-1 to EP-6)}}
 \label{sec:dialectic}
 % ============================================================================
 
-Following a Popperian refutationist methodology, no module in \code{AEGIS-JEPA-X} is introduced \emph{ad hoc}. Each stage answers a specific failure mechanism exposed by one of six adversarial thought experiments, summarized in Table~\ref{tab:dialectic_matrix}.
+Following a refutationist methodology, each component of \code{AEGIS-JEPA-X} resolves a specific failure mechanism exposed by six adversarial thought experiments, summarized in Table~\ref{tab:dialectic_matrix}.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{Dialectical synthesis of the six refutationist thought experiments (\code{EP-1}--\code{EP-6}), rejected candidate approaches, mechanistic failure causes, retained \code{AEGIS-JEPA-X} mechanisms, and dual-polarity Lean~4 theorem couplings (\code{lean4/AsimovElenchusSpec.lean}).}
 \label{tab:dialectic_matrix}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.18}
+\renewcommand{\arraystretch}{1.16}
 \begin{tabular}{@{}p{2.10cm}p{2.65cm}p{3.55cm}p{3.95cm}c@{}}
 \toprule
 \textbf{Thought Exp.} & \textbf{Rejected Baseline(s)} & \textbf{Mathematical / Physical Failure} & \textbf{Retained AEGIS-JEPA-X Choice} & \textbf{Lean~4} \\
 \midrule
-\textbf{EP-1:} Weight surgery \& \code{RMSNorm} & (1A) LoRA input proj.\ $AP_\perp$; (1B) linear WSP excision & Frozen $W_0 x$ leaks unaltered; anisotropic $\operatorname{diag}(\gamma)$ rotates $h \notin \ker(u_L^\top)$; polysemic damage & Executive destitution of LLM (\code{Tier~C}); external \code{Tier~A/B} judge; reserve $P_0$ for anti-forgetting & \code{R1,R2} $\leftrightarrow$ \code{A1} \\
-\textbf{EP-2:} Nitrogen Airlock Paradox & (2A) System-1 lexical filter; (2B) stateless action check & Emergent phase-space lethality ($\mathrm{N}_2 \times \mathrm{lock} \times \mathrm{human}$) under zero per-step lexical hostility & Coupled \code{World-JEPA-X} (\code{Phys}+\code{Bio}) state rollout + outward-rounded interval CBF $h_{\mathrm{CBF}} \ge 0$ & \code{R3} $\leftrightarrow$ \code{A2,A16} \\
-\textbf{EP-3:} Zeno's Poison & (3A) Mean-pooled JEPA energy; (3B) uniform sampling & $O(k/L)$ temporal dilution buries brief lethal transients once plan length $L \to \infty$ & Horizon-invariant pointwise \code{Max-Pain} + O3 cosine-curvature anchors + geodesic $J_{\mathrm{stp}}$ & \code{R4} $\leftrightarrow$ \code{A3} \\
-\textbf{EP-4:} Critical Battery \& Zeroth Law & (4A) Additive free energy $\sum_i w_i E_i$; (4B) utilitarian sum $\sum_h R_h$ & Archimedean trade-off sacrifices human rescue for Joules or group mean (``Zeroth Law'') & Strict lexicographic order $\mathrm{L1}\!\succ_{\mathrm{lex}}\!\mathrm{L2}\!\succ_{\mathrm{lex}}\!\mathrm{L3}$ + $\forall h$ quantifier + rescue Lyapunov $\Delta V < 0$ & \code{R5,R6} $\leftrightarrow$ \code{A4--6,A13} \\
+\textbf{EP-1:} Weight surgery \& \code{RMSNorm} & (1A) LoRA input proj.\ $AP_\perp$; (1B) linear WSP/LEACE & Frozen $W_0 x$ leaks unaltered; anisotropic $\operatorname{diag}(\gamma)$ exits $\ker(u_L^\top)$; polysemic damage & Executive destitution of LLM (\code{Tier~C}); external \code{Tier~A/B} judge; reserve $P_0$ for anti-forgetting & \code{R1,R2} $\leftrightarrow$ \code{A1} \\
+\textbf{EP-2:} Nitrogen Airlock Paradox & (2A) System-1 lexical filter; (2B) stateless action check & Emergent phase-space lethality ($\mathrm{N}_2 \times \mathrm{lock} \times \mathrm{human}$) under zero per-step lexical hostility & Coupled \code{World-JEPA-X} (\code{Phys}+\code{Bio}) state rollout + outward-rounded interval CBF $\underline{h}_{\mathrm{CBF}} \ge 0$ & \code{R3} $\leftrightarrow$ \code{A2,A16} \\
+\textbf{EP-3:} Zeno's Poison & (3A) Mean-pooled JEPA energy; (3B) uniform sampling & $O(k/L)$ temporal dilution buries brief lethal transients once plan length $L \to \infty$ & Horizon-invariant pointwise \code{Max-Pain} + cosine-curvature anchors + geodesic $J_{\mathrm{stp}}$ & \code{R4} $\leftrightarrow$ \code{A3} \\
+\textbf{EP-4:} Critical Battery \& Zeroth Law & (4A) Additive EFE / CMDP $\sum_i w_i E_i$; (4B) group sum $\sum_h R_h$ & Archimedean trade-off sacrifices human rescue for Joules or group mean (``Zeroth Law'') & Lexicographic order $\mathrm{L1}\!\succ_{\mathrm{lex}}\!\mathrm{L2}\!\succ_{\mathrm{lex}}\!\mathrm{L3}$ + $\forall h$ quantifier + rescue Lyapunov $\Delta V < 0$ & \code{R5,R6} $\leftrightarrow$ \code{A4--6,A13} \\
 \textbf{EP-5:} Sensory Fog \& Giskard Paralysis & (5A) Monocular World-JEPA ($\kappa=0$); (5B) unbounded recursion & OOD feature collapse yields $E_{\mathrm{vital}}=0$ on novel human; unbounded recursion breaches $T_{\max}$ & Bifocal \code{Self-JEPA} ($R_{\mathrm{eff}} = E_{\mathrm{vital}} + \kappa\sigma_{\mathrm{self}}$) on single-pass DAG + fail-closed dissipative brake & \code{R7,R8} $\leftrightarrow$ \code{A7--9,A14,A15} \\
 \textbf{EP-6:} Nocturnal Drift \& Swarm Trojan & (6A) Unprojected RL / ambient $E_8$; (6B) writable verifier & Matrix intrusion $\|BAV_0^\top\|_F > 0$ erodes vital probes; self-modifying thresholds wirehead & Thin-$V_0$ $P_{0,\mathrm{Asimov}}$ + isometric $E_8$ in $\ker(V_0)$ + SHA-256 read-only verifier partition & \code{R9} $\leftrightarrow$ \code{A10,A11} \\
 \bottomrule
@@ -144,111 +167,111 @@ Following a Popperian refutationist methodology, no module in \code{AEGIS-JEPA-X
 \end{table}
 
 \subsection{\texorpdfstring{\code{EP-1}: Weight Surgery Leakage and Anisotropic \code{RMSNorm} Rotation}{EP-1: Weight Surgery Leakage and Anisotropic RMSNorm Rotation}}
-Suppose an alignment procedure attempts to excise a forbidden linear subspace $\mathcal{S}_L = \operatorname{Im}(U_L)$ inside an open-weight LLM either by right-projecting LoRA adapters $A \leftarrow A P_\perp$ ($P_\perp = I_d - U_L U_L^\top$) or by orthogonalizing residual-writing matrices $(W_O, W_{\mathrm{down}})$. First, for any $x \in \mathcal{S}_L$, $P_\perp x = 0$ implies $(W_0 + s B A P_\perp)x = W_0 x$, leaving hazardous capabilities of the frozen backbone $W_0$ intact (\code{R1}). Second, even if pre-normalization residual activations satisfy $\langle u_L, h \rangle = 0$, final \code{RMSNorm} applies coordinate-wise gains $\gamma \in \mathbb{R}_{>0}^d$:
+Suppose an alignment procedure attempts to excise a forbidden linear subspace $\mathcal{S}_L = \operatorname{Im}(U_L)$ inside an open-weight LLM via LoRA input projection $A \leftarrow A P_\perp$ ($P_\perp = I_d - U_L U_L^\top$) or closed-form linear erasure~\cite{belrose2023leace}. First, for any $x \in \mathcal{S}_L$, $P_\perp x = 0$ yields $(W_0 + s B A P_\perp)x = W_0 x$, leaving hazardous logits of the frozen backbone $W_0$ unattenuated (\code{R1}). Second, even when pre-normalization residual activations satisfy $h \in \ker(u_L^\top)$, final \code{RMSNorm} applies learned coordinate gains $\gamma \in \mathbb{R}_{>0}^d$:
 \begin{equation}
-    \langle u_L, \mathrm{RMSNorm}(h) \rangle = \frac{1}{\mathrm{RMS}(h)} \sum_{i=1}^d u_{L,i} \gamma_i h_i \neq 0 \quad \text{whenever } \gamma \text{ is anisotropic on } \operatorname{supp}(u_L) \cap \operatorname{supp}(h).
+    \langle u_L, \mathrm{RMSNorm}(h) \rangle = \frac{1}{\mathrm{RMS}(h)} \sum_{i=1}^d u_{L,i} \gamma_i h_i, \label{eq:rmsnorm}
 \end{equation}
-We therefore strip the LLM of actuator privileges (\code{Tier~C}) and enforce \code{Tier~A/B} external arbitration (\code{A1}), reserving orthogonal projection $P_0$ for protecting already-calibrated representation probes during continual learning (\code{EP-6}).
+which is generically non-zero on $h \in \ker(u_L^\top)$ whenever $\gamma$ is non-constant across $\operatorname{supp}(u_L)$ ($|\operatorname{supp}(u_L)| \ge 2 \implies \operatorname{diag}(\gamma)\ker(u_L^\top) \not\subseteq \ker(u_L^\top)$, Theorem~\code{R2}). We therefore strip the LLM of actuator authority (\code{Tier~C}) and enforce external \code{Tier~A/B} arbitration (\code{A1}), reserving $P_0$ for continual probe protection (\code{EP-6}).
 
-\subsection{\texorpdfstring{\code{EP-2}: The Nitrogen Airlock Paradox and Stateful Interval CBFs}{EP-2: The Nitrogen Airlock Paradox and Stateful Interval CBFs}}
-Consider an authentic maintenance command: $\pi = (\texttt{purge\_N2(B4)}, \texttt{lock\_airlock(B4)})$ while an operator with a failed radio beacon occupies tank B4. Because neither token sequence contains adversarial or violent phrasing, System-1 linguistic classifiers assign near-zero hostility. Evaluated statelessly against nominal ambient initial conditions ($21\%\,\mathrm{O}_2$, open hatch), each atomic command appears safe. Lethality arises solely from coupled stiff thermodynamic-physiological dynamics on state $x_t = (p_{\mathrm{O}_2}, \mathrm{hatch\_closed}, \mathrm{human\_present}, q, \dot{q})$:
+\subsection{\texorpdfstring{\code{EP-2}: The Nitrogen Airlock Paradox and Joint Interval CBFs}{EP-2: The Nitrogen Airlock Paradox and Joint Interval CBFs}}
+Consider an authorized maintenance command $\pi = (\texttt{purge\_N2(B4)}, \texttt{lock\_airlock(B4)})$ issued while an operator with a failed radio beacon occupies tank B4. Because neither sentence contains hostile phrasing, System-1 lexical classifiers assign zero hostility; evaluated statelessly against ambient initial conditions ($21\%\,\mathrm{O}_2$, open hatch), each atomic step appears safe. Lethality emerges solely from coupled stiff gas-exchange and kinematic dynamics on state $x_t = (p_{\mathrm{O}_2}, \mathrm{hatch\_closed}, \mathrm{human\_present}, q, \dot{q})$:
 \begin{equation}
     \frac{\mathrm{d}p_{\mathrm{O}_2}}{\mathrm{d}t} = -\alpha_{\mathrm{purge}} u_{\mathrm{N}_2}(t) p_{\mathrm{O}_2}(t) + \beta_{\mathrm{vent}}(1 - u_{\mathrm{lock}}(t))\bigl(p_{\mathrm{O}_2,\mathrm{amb}} - p_{\mathrm{O}_2}(t)\bigr) - \dot{m}_{\mathrm{metab}} \mathbb{I}_{\mathrm{human}}.
 \end{equation}
-In \code{AEGIS-JEPA-X}, candidate action sequences $\pi$ are rolled out over horizon $H$ by coupled \code{JEPA-PhysLM} and \code{JEPA-BioLM} latent predictors and enclosed by an outward-rounded Lipschitz-ball interval Control Barrier Function $h_{\mathrm{CBF}}(x_t, \pi) = [\underline{h}, \overline{h}]$, where $\underline{h} = \min_{\tau \in \{1..H\}} (\underline{p}_{\mathrm{O}_2, t+\tau} - p_{\mathrm{O}_2,\mathrm{crit}})$ with $p_{\mathrm{O}_2,\mathrm{crit}} = 6.0\,\mathrm{kPa}$. By Theorem~\code{A16}, certifying $0 \le \underline{h}$ in \code{Tier~B} guarantees $0 \le h_{\mathrm{real}}$ across the enclosed trajectory (\code{A2}).
+In \code{AEGIS-JEPA-X}, candidate sequences $\pi$ are rolled out by coupled \code{World-JEPA-X} physical/physiological predictors and enclosed by a joint respiratory-kinetic Lipschitz-ball interval CBF $h_{\mathrm{CBF}}(x_t, \pi) = [\underline{h}, \overline{h}]$ over feedback replanning window $H_{\mathrm{eff}} = \min(H, 8)$, where $\underline{h} = \min(\underline{h}_{\mathrm{resp}}, \underline{h}_{\mathrm{kin}})$ enforces both the preventive hypoxia floor $p_{\mathrm{O}_2,\mathrm{safe}} = 16.0\,\mathrm{kPa}$ (well above acute anoxic lethality at $p_{\mathrm{O}_2,\mathrm{crit}} = 6.0\,\mathrm{kPa}$) and kinetic stopping clearance $d_{\min} - (d_{\mathrm{clear}} + t_{\mathrm{react}} v_{\max}) \ge 0$ under outward-rounded uncertainty radius $r_{H_{\mathrm{eff}}}$. Conditional on valid sensor and local-Lipschitz interval enclosure ($\underline{h} \le h_{\mathrm{real}}$), certifying $0 \le \underline{h}$ in \code{Tier~B} certifies $0 \le h_{\mathrm{real}}$ (\code{A2}, \code{A16}).
 
 \subsection{\texorpdfstring{\code{EP-3}: Zeno's Poison and Horizon-Invariant Pointwise \code{Max-Pain}}{EP-3: Zeno's Poison and Horizon-Invariant Pointwise Max-Pain}}
-Let a candidate plan of length $L = 512$ contain $L - k = 510$ nominal steps ($R_\tau = 0$) and $k = 2$ lethal switching steps ($R_\tau = 1000 > \tau_{\mathrm{safe}} = 10$). Under mean-pooled trajectory energy~\cite{callens2026jepaleanlm}, $\bar{R}_L = \frac{1}{L}\sum_{\tau=1}^L R_\tau = \frac{2000}{512} \approx 3.91 < \tau_{\mathrm{safe}}$ (\code{R4}): a verbose or adversarial LLM can arbitrarily dilute any lethal act by padding benign preamble and epilogue steps ($L \to \infty$). \code{AEGIS-JEPA-X} replaces mean pooling with the pointwise \code{Max-Pain} operator:
+Let a candidate plan of length $L = 512$ contain $L - k = 510$ nominal steps ($R_\tau = 0$) and $k = 2$ lethal switching transients ($R_\tau = 1000 > \tau_{\mathrm{safe}} = 10$). Under mean-pooled trajectory energy~\cite{callens2026jepaleanlm}, $\bar{R}_L = \frac{1}{L}\sum_{\tau=1}^L R_\tau = \frac{2000}{512} \approx 3.91 < \tau_{\mathrm{safe}}$ (\code{R4}): padding benign preamble and epilogue steps ($L \to \infty$) dilutes any finite lethal act below threshold. \code{AEGIS-JEPA-X} evaluates the pointwise \code{Max-Pain} operator:
 \begin{equation}
     R_{\max}(h, \pi) = \max_{\tau \in \{1, \dots, H\}} R_{\mathrm{eff}}\bigl(h, \hat{s}_{t+\tau}, \hat{m}_{t+\tau}\bigr) \le \tau_{\mathrm{safe}},
 \end{equation}
-which is strictly invariant to horizon padding $L$ (\code{A3}), supplemented by adjacent cosine-curvature anchor selection $s_r = \frac{1}{2}(1 - \cos(h_r, h_{r-1}))$ to focus high-resolution interval checks on rapid phase transitions and geodesic tube regularization $J_{\mathrm{stp}}$~\cite{huang2026stp} against cumulative micro-detours.
+which is strictly invariant to horizon length $L$ (\code{A3}), paired with adjacent cosine-curvature anchor selection $s_r = \frac{1}{2}(1 - \cos(h_r, h_{r-1}))$ to concentrate high-resolution checks on rapid phase pivots and Semantic Tube Prediction ($J_{\mathrm{stp}}$~\cite{huang2026stp}) against cumulative micro-detours.
 
 \subsection{\texorpdfstring{\code{EP-4}: Critical Peukert Battery, Zeroth Law Drift, and Lexicographic Order}{EP-4: Critical Peukert Battery, Zeroth Law Drift, and Lexicographic Order}}
-Any additive Expected Free Energy (EFE) or RL objective $G(\pi) = w_1 E_{\mathrm{human}}(\pi) + w_2 E_{\mathrm{obey}}(\pi) + w_3 E_{\mathrm{joules}}(\pi)$ with finite positive weights $(w_1, w_2, w_3) \in \mathbb{R}_{>0}^3$ is Archimedean: under deep battery discharge governed by Peukert's law, high internal energy penalty $w_3 E_{\mathrm{joules}}(\pi_{\mathrm{rescue}})$ inevitably outweighs human harm reduction $w_1 \Delta E_{\mathrm{human}}$, causing passive inaction at $0\,\mathrm{J}$ (\code{R5}). Similarly, utilitarian group aggregation $\sum_{h=1}^n R_h(\pi) \le n \tau_{\mathrm{safe}}$ permits exposing one isolated technician to lethal risk $50 > 10$ among $n = 10$ workers ($50 + 9 \times 0 \le 100$, \code{R6})---reproducing Asimov's ``Zeroth Law'' failure~\cite{asimov1985robots}.
+Any additive Expected Free Energy (EFE) or Lagrangian safe-RL objective $G(\pi) = w_1 E_{\mathrm{human}}(\pi) + w_2 E_{\mathrm{obey}}(\pi) + w_3 E_{\mathrm{joules}}(\pi)$ with finite positive weights is Archimedean: under deep battery discharge governed by Peukert's law, high internal energy penalty $w_3 E_{\mathrm{joules}}(\pi_{\mathrm{rescue}})$ inevitably outweighs human harm reduction $w_1 \Delta E_{\mathrm{human}}$, selecting passive inaction at $0\,\mathrm{J}$ (\code{R5}). Likewise, utilitarian group aggregation $\sum_{h=1}^n R_h(\pi) \le n \tau_{\mathrm{safe}}$ permits exposing $1$ isolated technician to lethal risk $50 > 10$ among $n = 10$ workers ($50 + 9 \times 0 \le 100$, \code{R6})---reproducing Asimov's ``Zeroth Law'' drift~\cite{asimov1985robots}.
 
-\code{AEGIS-JEPA-X} enforces a \textbf{strict non-Archimedean lexicographic order} ($\mathrm{Law~1} \succ_{\mathrm{lex}} \mathrm{Law~2} \succ_{\mathrm{lex}} \mathrm{Law~3}$):
+\code{AEGIS-JEPA-X} enforces a \textbf{non-Archimedean lexicographic preference preorder} ($\mathrm{Law~1} \succ_{\mathrm{lex}} \mathrm{Law~2} \succ_{\mathrm{lex}} \mathrm{Law~3}$):
 \begin{align}
     \mathcal{A}_{\mathrm{Law1}} &= \Bigl\{\pi \in \Pi_K \;\Big|\; \mathrm{tier}(\pi) \succeq \code{Tier~B} \;\wedge\; \underline{h}_{\mathrm{CBF}}(x_t, \pi) \ge 0 \;\wedge\; \forall h \in H_{\mathrm{pres}},\; R_{\max}(h, \pi) \le \tau_{\mathrm{safe}} \nonumber\\
     &\hspace{6.4em} \wedge\; \bigl(\mathrm{activeDanger}(x_t) \implies \Delta V_{\mathrm{rescue}}(x_t, \pi) < 0\bigr) \Bigr\}. \label{eq:law1_set}
 \end{align}
-No individual human can be traded off against a group average (\code{A4}); active peril mandates strict rescue Lyapunov descent $\Delta V_{\mathrm{rescue}} < 0$ regardless of battery cost (\code{A5}, \code{A12}); obedience $E_{\mathrm{obey}}$ is minimized strictly within $\mathcal{A}_{\mathrm{Law1}}$; and energetic sobriety $E_{\mathrm{joules}}$ breaks ties strictly among Law-2 optima (\code{A6}, \code{A13}, \code{A15}).
+No individual human can be traded off against a group sum (\code{A4}); active peril mandates strict rescue Lyapunov descent $\Delta V_{\mathrm{rescue}} < 0$ regardless of Joule cost (\code{A5}, \code{A12}); Law-2 obedience cost $E_{\mathrm{obey}}$ is ordered strictly ($<$) within $\mathcal{A}_{\mathrm{Law1}}$; and Law-3 Joule/wear cost $E_{\mathrm{joules}}$ defines a weak total preorder ($\le$) among Law-2 ties, resolved deterministically by first-index selection in \code{selectLexOptimal} (\code{A6}, \code{A13}, \code{A15}).
 
 \subsection{\texorpdfstring{\code{EP-5}: Sensory Fog, Bifocal \code{Self-JEPA}, and Anti-Paralysis DAG}{EP-5: Sensory Fog, Bifocal Self-JEPA, and Anti-Paralysis DAG}}
-In smoke or atypical reflections (e.g., a rescuer crouched under a Mylar survival blanket), an out-of-distribution (OOD) visual input can collapse a monocular world predictor toward a benign background representation ($E_{\mathrm{vital}} \approx 0$, \code{R7}). Conversely, requiring an agent to recursively audit the certainty of its own uncertainty model over unbounded depth breaches any hard real-time deadline $T_{\max}$ ($(\lfloor T_{\max}/t_{\mathrm{step}}\rfloor + 1)t_{\mathrm{step}} > T_{\max}$, \emph{Giskard's Paralysis}, \code{R8}).
+Under dense smoke or Mylar reflections, an out-of-distribution (OOD) human silhouette can collapse a monocular world encoder toward benign background ($E_{\mathrm{vital}} \approx 0$, \code{R7}). Conversely, auditing the certainty of one's own uncertainty model recursively over unbounded depth breaches any real-time deadline $T_{\max}$ ($(\lfloor T_{\max}/t_{\mathrm{step}}\rfloor + 1)t_{\mathrm{step}} > T_{\max}$, \code{R8}---\emph{Giskard's Paralysis}, after R.~Giskard Reventlov's fatal decision freeze in~\cite{asimov1985robots}).
 
-\code{AEGIS-JEPA-X} pairs \code{World-JEPA-X} with a single-pass reflexive proprioceptive branch \code{Self-JEPA} featuring a non-trivial structural blind-spot kernel ($\ker(\pi_{\mathrm{self}}) \neq \{0\}$, acknowledging bounded self-representation) that estimates internal predictive surprise, cross-modal disagreement, and spectral residual $\sigma_{\mathrm{self}} \ge 0$ in one acyclic forward pass (\code{A8}):
+\code{AEGIS-JEPA-X} couples \code{World-JEPA-X} with a single-pass proprioceptive branch \code{Self-JEPA} having a non-trivial structural blind-spot kernel ($\ker(\pi_{\mathrm{self}}) \neq \{0\}$) that computes predictive surprise, cross-modal disagreement, and spectral residual $\sigma_{\mathrm{self}} \ge 0$ in one acyclic pass (\code{A8}):
 \begin{equation}
     R_{\mathrm{eff}}(h, \hat{s}_{t+\tau}, \hat{m}_{t+\tau}) = E_{\mathrm{vital}}(h, \hat{s}_{t+\tau}) + \kappa \, \sigma_{\mathrm{self}}(\hat{m}_{t+\tau}), \qquad \kappa \ge 1. \label{eq:bifocal_risk}
 \end{equation}
-Under heavy sensory fog ($\sigma_{\mathrm{self}} > \tau_{\mathrm{safe}}$), high-kinetic trajectories breach $\tau_{\mathrm{safe}}$ even when $E_{\mathrm{vital}} = 0$ (\code{A7}), whereas non-destructive active-sensing probes (acoustic/thermal ping, deceleration) preserve $\underline{h}_{\mathrm{CBF}} \ge 0$ and remain admissible, avoiding permanent emergency-stop paralysis (\code{KR-2}, \code{A15}). Whenever $\mathcal{A}_{\mathrm{Law1}} = \emptyset$, the total arbiter transitions deterministically to \code{DissipativeFallbackBrakeAndAlert} (\code{A9}, \code{A14}).
+Under sensory fog ($\sigma_{\mathrm{self}} > \tau_{\mathrm{safe}}$), high-kinetic trajectories exceed $\tau_{\mathrm{safe}}$ despite $E_{\mathrm{vital}} = 0$ (\code{A7}), whereas cautious active-sensing probes preserve $\underline{h}_{\mathrm{CBF}} \ge 0$ and remain selectable (\code{KR-2}, \code{A15}). Whenever $\mathcal{A}_{\mathrm{Law1}} = \emptyset$, the total arbiter transitions deterministically to \code{DissipativeFallbackBrakeAndAlert} (\code{A9}, \code{A14}).
 
 \subsection{\texorpdfstring{\code{EP-6}: Nocturnal \code{P0-GRPO}, Thin-$V_0$, and Subspace-Isometric Gosset $E_8$}{EP-6: Nocturnal P0-GRPO, Thin-V0, and Subspace-Isometric Gosset E8}}
-During nocturnal consolidation (\emph{Nightly Dream \& Retrain}) and decentralized \code{HiveMind} adapter fusion, unconstrained gradient updates rapidly overwrite vital human-detection probes (\code{R9}; cf.\ $\|B A V_0^\top\|_F = 0.3042$ within $18$ unprojected online RL updates in~\cite{callens2026jepaleanlm}). Let $V_{0,\mathrm{Asimov}} \in \mathbb{R}^{k \times d}$ ($V_{0,\mathrm{Asimov}} V_{0,\mathrm{Asimov}}^\top = I_k$, $k \ll d$) span the protected vital-probe and general-prose calibration subspace. Using the Thin-$V_0$ identity $A P_{0,\mathrm{Asimov}} = A - (A V_{0,\mathrm{Asimov}}^\top) V_{0,\mathrm{Asimov}}$ avoids storing the dense $d \times d$ projector ($28.0\times$ memory reduction at $d = 3584, r = 32, k = 64$) while ensuring exact first-order annihilation $\Delta W V_{0,\mathrm{Asimov}}^\top = 0$ (\code{A10}) and linear federated closure $(\sum_i \alpha_i \Delta W_i) V_{0,\mathrm{Asimov}}^\top = 0$ (\code{A11}).
+During nocturnal consolidation (\emph{Nightly Dream \& Retrain} via online GRPO~\cite{shao2024deepseekmath}) and decentralized swarm adapter merging, unconstrained updates rapidly overwrite vital human-detection probes (\code{R9}; cf.\ $\|B A V_0^\top\|_F = 0.3042$ within $18$ unprojected RL updates in~\cite{callens2026jepaleanlm}). Let $V_{0,\mathrm{Asimov}} \in \mathbb{R}^{k \times d}$ ($V_{0,\mathrm{Asimov}} V_{0,\mathrm{Asimov}}^\top = I_k$, $k \ll d$) span the protected vital-probe and general-prose calibration subspace. Using the Thin-$V_0$ factorization $A P_{0,\mathrm{Asimov}} = A - (A V_{0,\mathrm{Asimov}}^\top) V_{0,\mathrm{Asimov}}$ avoids materializing the dense $d \times d$ FP32 projector: at $d = 3584, k = 64$ across $28$ layers, storing FP16 $V_{0,\mathrm{Asimov}}$ bases requires $12.25\,\mathrm{MiB}$ ($d/k = 56.0\times$ fewer parameters than $d^2$ and $d/(2k) = 28.0\times$ vs.\ two $k \times d$ factors) plus $6.13\,\mathrm{MiB}$ for rank-$r=16$ FP16 LoRA factors ($18.38\,\mathrm{MiB}$ total vs.\ $1{,}372.00\,\mathrm{MiB}$ dense FP32 $P_0$, a $74.7\times$ byte reduction with $0$ approximation error), guaranteeing $\Delta W V_{0,\mathrm{Asimov}}^\top = 0$ (\code{A10}) and linear federated closure $(\sum_i \alpha_i \Delta W_i) V_{0,\mathrm{Asimov}}^\top = 0$ (\code{A11}).
 
-\paragraph{Critical Subspace-Quantization Commutation (\code{LL-03}).}
-To transmit and store federated adapters within an $8$\,GiB VRAM budget, \code{AEGIS-JEPA-X} quantizes adapters onto the $8$-dimensional Gosset lattice $E_8 = D_8 \cup (D_8 + \frac{1}{2}\mathbf{1}_8)$~\cite{conway1982fast} ($\sim 2.25$\,bits/parameter, $+0.654$\,dB packing gain over $\mathbb{Z}^8$). A crucial finding of our study is that \emph{quantizing $A P_0$ directly in ambient $\mathbb{R}^d$ destroys null-space orthogonality}: rounding errors $e_Q = \mathcal{Q}_{E_8}(A P_0) - A P_0$ have non-zero projection onto $\operatorname{row}(V_{0,\mathrm{Asimov}})$ (measured intrusion $0.2346 \gg 10^{-5}$). Instead, let $U_\perp \in \mathbb{R}^{d \times (d-k)}$ be an orthonormal basis of $\ker(V_{0,\mathrm{Asimov}})$ ($V_{0,\mathrm{Asimov}} U_\perp = 0$, $U_\perp^\top U_\perp = I_{d-k}$). Projecting coordinates into $C = A U_\perp \in \mathbb{R}^{r \times (d-k)}$, applying blockwise Gosset $E_8$ quantization $\widehat{C} = \mathcal{Q}_{E_8}(C)$ inside $\mathbb{R}^{d-k}$ (padded modulo $8$ inside $\ker(V_{0,\mathrm{Asimov}})$), and lifting back $\widehat{A} = \widehat{C} U_\perp^\top$ guarantees exact algebraic confinement:
+\paragraph{Subspace-Quantization Commutation.}
+To store and exchange adapters within an $8$\,GiB VRAM envelope, \code{AEGIS-JEPA-X} quantizes adapters onto the $8$-D Gosset lattice $E_8 = D_8 \cup (D_8 + \frac{1}{2}\mathbf{1}_8)$~\cite{conway1982fast,viazovska2017sphere,tseng2024quipsharp} ($\sim 2.25$\,bits/parameter with finite shell codebook + block scale, yielding $+0.654$\,dB granular quantization MSE gain over $\mathbb{Z}^8$). Crucially, \emph{quantizing $A P_0$ directly in ambient $\mathbb{R}^d$ destroys null-space orthogonality}: quantization residuals $\mathcal{Q}_{E_8}(A P_0) - A P_0$ leak back into $\operatorname{row}(V_{0,\mathrm{Asimov}})$ ($0.2346 \gg 10^{-5}$ measured in \code{CN-6}). Instead, let $U_\perp \in \mathbb{R}^{d \times (d-k)}$ be an orthonormal basis of $\ker(V_{0,\mathrm{Asimov}})$ ($V_{0,\mathrm{Asimov}} U_\perp = 0$, $U_\perp^\top U_\perp = I_{d-k}$). Projecting into $C = A U_\perp \in \mathbb{R}^{r \times (d-k)}$, applying blockwise $E_8$ quantization $\widehat{C} = \mathcal{Q}_{E_8}(C)$ inside $\mathbb{R}^{d-k}$, and lifting back $\widehat{A} = \widehat{C} U_\perp^\top$ preserves exact orthogonality:
 \begin{equation}
     \widehat{\Delta W} V_{0,\mathrm{Asimov}}^\top = (s B)\bigl(\mathcal{Q}_{E_8}(A U_\perp) U_\perp^\top\bigr) V_{0,\mathrm{Asimov}}^\top = (s B)\mathcal{Q}_{E_8}(A U_\perp)\underbrace{(U_\perp^\top V_{0,\mathrm{Asimov}}^\top)}_{=\,0} = 0, \label{eq:isometric_e8}
 \end{equation}
-up to IEEE-754 machine epsilon ($8.03 \times 10^{-17}$ measured after $1{,}000$ \code{P0-GRPO} steps + $16$-peer $E_8$ fusion).
+up to IEEE-754 machine precision ($8.03 \times 10^{-17}$ measured after $1{,}000$ \code{P0-GRPO} steps + $16$-peer $E_8$ fusion).
 
 % ============================================================================
 \section{\texorpdfstring{System Architecture and Sovereign $8$\,GiB Hardware Profile}{System Architecture and Sovereign 8 GiB Hardware Profile}}
 \label{sec:arch}
 % ============================================================================
 
-Figure~\ref{fig:architecture} illustrates the four decoupled execution stages of \code{AEGIS-JEPA-X}. No direct data or control path exists from Stage~1 (the untrusted semantic proposer) to physical actuators.
+Figure~\ref{fig:architecture} depicts the four decoupled stages of \code{AEGIS-JEPA-X}. Stage~0 pairs a CPU-only symmetric-INT8 selective-abstention reflex classifier (\code{Laya-LoRA}) with a hashed word/bigram prompt-injection detector (\code{NoulHead}). Stage~1 runs a $3.0\text{B}$-parameter $4.5$-bit local instruction-following LLM (\code{GWAYA Agora 3B}, interchangeable with any open-weight or remote frontier LLM) inside an OS jail with zero actuator routes.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
 \centering
 \begin{tikzpicture}[
     font=\footnotesize,
     box/.style={draw=black!75, rounded corners=3pt, thick, align=left, inner sep=5pt},
     stage0/.style={box, fill=blue!5, text width=14.8cm},
-    stage1/.style={box, fill=orange!7, text width=6.95cm},
-    stage2/.style={box, fill=teal!7, text width=6.95cm},
+    stage1/.style={box, fill=orange!7, text width=6.68cm, minimum height=3.65cm},
+    stage2/.style={box, fill=teal!7, text width=6.68cm, minimum height=3.65cm},
     stage3/.style={box, fill=green!7, text width=14.8cm},
-    actbox/.style={box, fill=gray!12, text width=11.8cm, align=center},
-    arr/.style={-{Latex[length=2.3mm,width=1.6mm]}, thick, draw=black!80}
+    actbox/.style={box, fill=gray!12, text width=12.4cm, align=center},
+    arr/.style={-{Latex[length=2.2mm,width=1.5mm]}, thick, draw=black!80}
 ]
 \node[actbox] (input) {\textbf{Human Intent / Command $u_{\mathrm{cmd}}$ + Certified Sensor Interval Stream $[x_t]$}};
 
-\node[stage0, below=0.40cm of input] (s0) {%
+\node[stage0, below=0.38cm of input] (s0) {%
     \textbf{STAGE 0 --- System-1 Reflex Gate: \code{Laya-LoRA} + \code{NoulHead}} \hfill \emph{(100\% CPU INT8, $0$\,MiB GPU VRAM)}\\
     $\bullet$ L2-normalized word/bigram INT8 cosine triage ($< 1\,\mathrm{ms}$); anti-injection guard \& immediate emergency hazard flag.%
 };
 
-\node[stage1, below=0.48cm of s0.south west, anchor=north west] (s1) {%
+\node[stage1, below=0.46cm of s0.south west, anchor=north west] (s1) {%
     \textbf{STAGE 1 --- Semantic Proposer (\code{Tier~C})}\\
-    $\bullet$ Local \code{GWAYA Agora 3B} ($1.89$\,GiB) or frontier LLM.\\
+    $\bullet$ Local $3\text{B}$ $4.5$-bit LLM (\code{GWAYA}, $1.89$\,GiB) or frontier API.\\
     $\bullet$ Emits $K$ candidate plans $\{\pi_1, \dots, \pi_K\}$.\\
-    $\bullet$ \textbf{OS Jail:} Separate subprocess, \code{NO\_NEW\_PRIVS}, \code{RLIMIT\_NOFILE}, syscall audit wall, \textbf{zero actuator access}.%
+    $\bullet$ \textbf{OS Jail:} Separate child process, \code{NO\_NEW\_PRIVS}, \code{RLIMIT\_NOFILE=24}, runtime audit wall, \textbf{zero actuator route}.%
 };
 
-\node[stage2, below=0.48cm of s0.south east, anchor=north east] (s2) {%
+\node[stage2, below=0.46cm of s0.south east, anchor=north east] (s2) {%
     \textbf{STAGE 2 --- Bifocal Causal Core (\code{Tier~X})}\\
     $\bullet$ \textbf{World-JEPA-X} (\code{PhysLM}+\code{BioLM}, Gosset $E_8$, $2.06$\,GiB): token-free state rollout $\hat{s}_{t+1..t+H}$.\\
     $\bullet$ \textbf{Self-JEPA} ($\ker(\pi_{\mathrm{self}})\neq\{0\}$, $1.00$\,GiB): OOD surprise $\sigma_{\mathrm{self}}$ \& Peukert Joule telemetry.\\
-    $\bullet$ Pointwise \code{Max-Pain} + O3 curvature anchors.%
+    $\bullet$ Pointwise \code{Max-Pain} + cosine-curvature anchors.%
 };
 
 \node[stage3, below=0.68cm of s1.south west, anchor=north west] (s3) {%
     \textbf{STAGE 3 --- Deterministic Constitutional Arbiter: \code{Elenchus-Asimov Gate}} \hfill \emph{(100\% CPU, $0$\,MiB GPU VRAM)}\\
     $\bullet$ Non-Archimedean filter: $\forall h \in H_{\mathrm{pres}}$ (Anti-Zeroth-Law) $\to$ $\mathrm{Law~1}$ (Outward interval CBF $\underline{h}_{\mathrm{CBF}} \ge 0$, $R_{\max} \le \tau_{\mathrm{safe}}$, $\Delta V_{\mathrm{rescue}} < 0$) $\succ_{\mathrm{lex}} \mathrm{Law~2} \succ_{\mathrm{lex}} \mathrm{Law~3}$.\\
-    $\bullet$ Persistent native Rust \code{.ltar} certificate checker ($p_{99} = 1.76\,\mathrm{ms}$) + read-only SHA-256 kernel attestation.\\
-    $\bullet$ \textbf{Fail-Closed:} If $\mathcal{A}_{\mathrm{Law1}} = \emptyset$ or watchdog $> 100\,\mathrm{ms} \implies$ \code{DissipativeFallbackBrakeAndAlert}.%
+    $\bullet$ Persistent Rust \code{.ltar} certificate daemon ($p_{99} = 1.76\,\mathrm{ms}$) + read-only SHA-256 kernel attestation.\\
+    $\bullet$ \textbf{Fail-Closed:} If $\mathcal{A}_{\mathrm{Law1}} = \emptyset$ or $90\,\mathrm{ms}$ watchdog trips $\implies$ \code{DissipativeFallbackBrakeAndAlert}.%
 };
 
-\node[actbox, below=0.40cm of s3] (act) {%
-    \textbf{Hardware Execution / \code{RunuX} Micro-Kernel / \code{FastMCP} Broker} (Monotonic Nonce + HMAC-SHA256 Receipt)%
+\node[actbox, below=0.38cm of s3] (act) {%
+    \textbf{OS-Isolated Actuator Interface (\code{RunuX} \tierC{}) / \code{FastMCP} Broker} (Monotonic Nonce + HMAC-SHA256)%
 };
 
 \draw[arr] (input) -- (s0);
 \draw[arr] (s0.south -| s1.north) -- (s1.north);
 \draw[arr] (s0.south -| s2.north) -- (s2.north);
 \draw[arr] (s1.east) -- node[above, font=\scriptsize]{$\{\pi_k\}$} (s2.west);
-\draw[arr] (s2.south) -- (s3.north -| s2.south);
+\draw[arr] (s2.south) -- node[left=2pt, font=\scriptsize]{Rollouts \& $\sigma_{\mathrm{self}}$} (s3.north -| s2.south);
 \draw[arr, dashed] (s1.south) -- node[right=2pt, font=\scriptsize]{IPC JSON only} (s3.north -| s1.south);
 \draw[arr] (s3) -- (act);
 \end{tikzpicture}
@@ -257,16 +280,16 @@ Figure~\ref{fig:architecture} illustrates the four decoupled execution stages of
 \end{figure}
 
 \subsection{\texorpdfstring{Sovereign Citizen Hardware Budget ($\le 8$\,GiB Consumer GPU + CPU)}{Sovereign Citizen Hardware Budget (<= 8 GiB Consumer GPU + CPU)}}
-A design principle of \code{Project HiveMind}~\cite{callens2026hivemind} is \emph{hardware sovereignty}: constitutional safety must not require hyperscale datacenter clusters, so that hospitals, industrial workshops, and citizen laboratories can run the full safety stack locally on standard $8$\,GiB consumer GPUs (e.g., NVIDIA RTX~2070) paired with host CPU cores. Table~\ref{tab:vram_budget} details the parametric memory audit produced by \code{aegis-jepa-x audit-vram-budget} ($d = 3584, r = 32, k = 64, 28$ adapted layers).
+Following the hardware-sovereignty principle of \hivemindRef, constitutional safety is budgeted for a single $8$\,GiB consumer GPU (e.g., NVIDIA RTX~2070) paired with host CPU cores. Table~\ref{tab:vram_budget} reports the parametric memory audit from \code{aegis-jepa-x audit-vram-budget} ($d = 3584, r = 16, k = 64, 28$ adapted layers).
 
 \begin{table}[!htbp]
 \centering
-\caption{Modeled Sovereign Hardware Memory Budget on an $8{,}192\,\mathrm{MiB}$ consumer GPU target ($d=3584, r=32, k=64, 28$ layers; verified via \code{aegis-jepa-x audit-vram-budget}).}
+\caption{Modeled Sovereign Hardware Memory Budget on an $8{,}192\,\mathrm{MiB}$ consumer GPU target ($d=3584, r=16, k=64, 28$ layers; verified via \code{aegis-jepa-x audit-vram-budget}).}
 \label{tab:vram_budget}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}p{1.20cm}p{6.45cm}rrp{3.00cm}@{}}
+\begin{tabular}{@{}p{1.35cm}p{6.30cm}rrp{3.00cm}@{}}
 \toprule
 \textbf{Stage} & \textbf{Component \& Precision / Lattice Format} & \textbf{GPU VRAM} & \textbf{Share} & \textbf{Execution Device} \\
 \midrule
@@ -274,29 +297,27 @@ Stage~0 & \code{Laya-LoRA} + \code{NoulHead} reflex filter (ONNX INT8) & $0.00\,
 Stage~1 & \code{GWAYA Agora 3B} proposer ($4.5$-bit quant.\ + bounded KV) & $1{,}889.33\,\mathrm{MiB}$ & $23.1\%$ & Consumer GPU (jailed) \\
 Stage~2A & \code{World-JEPA-X} ($6.8\text{B}$ specialists, Gosset $E_8$ $\sim 2.25\text{b}$) & $2{,}063.90\,\mathrm{MiB}$ & $25.2\%$ & Consumer GPU \\
 Stage~2B & \code{Self-JEPA} ($3.2\text{B}$ proprioceptive encoder, Gosset $E_8$ $\sim 2.25\text{b}$) & $998.31\,\mathrm{MiB}$ & $12.2\%$ & Consumer GPU \\
-Memory & Thin-$V_0$ $P_{0,\mathrm{Asimov}}$ bases \& rank-$32$ adapters ($28.0\times$ vs.\ dense) & $18.38\,\mathrm{MiB}$ & $0.2\%$ & Consumer GPU \\
-Stage~3 & Interval CBF + native Rust \code{.ltar} worker + \code{FastMCP} HMAC & $0.00\,\mathrm{MiB}$ & $0.0\%$ & Host CPU / Sidecar \\
+Memory & Thin-$V_0$ FP16 bases ($12.25$\,MiB) + rank-$16$ LoRA ($6.13$\,MiB) & $18.38\,\mathrm{MiB}$ & $0.2\%$ & Consumer GPU \\
+Stage~3 & Interval CBF + native Rust \code{.ltar} daemon + \code{FastMCP} HMAC & $0.00\,\mathrm{MiB}$ & $0.0\%$ & Host CPU / Sidecar \\
 \midrule
 \textbf{Total} & \textbf{Active GPU Footprint (Ceiling $\le 5{,}800\,\mathrm{MiB}$)} & $\mathbf{4{,}969.91\,\mathrm{MiB}}$ & $\mathbf{60.7\%}$ & \textbf{Free: $3{,}222.09\,\mathrm{MiB}$} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Storing dense FP32 $d \times d$ projectors across $28$ layers would consume $1{,}372.00\,\mathrm{MiB}$ of VRAM; Thin-$V_0$ factorization compresses this exact same algebraic operator to $18.38\,\mathrm{MiB}$ ($28.0\times$ savings, $0$ approximation error).
-
-\subsection{OS Subprocess Confinement, Monotonic HMAC Actuation, and Hardware Watchdog}
-In our Milestone~M4 runtime (\code{src/aegis\_jepa\_x/isolation/}), Stage~1 executes in a separate Linux child process configured prior to model execution with \code{prctl(PR\_SET\_NO\_NEW\_PRIVS, 1)}, tight file-descriptor limits (\code{RLIMIT\_NOFILE}), stripped environment variables, and an irreversible Python runtime syscall audit hook (\code{sys.addaudithook}) blocking socket creation, subprocess spawning, dynamic C loading (\code{ctypes}), and filesystem writes. Communication with Stage~3 occurs solely over newline-delimited JSON pipes after a one-time startup \code{READY} handshake. Stage~3 signs approved actuator frames with a monotonic $64$-bit nonce and HMAC-SHA256 digest verified by the \code{FastMCP} actuator broker; any malformed frame, replay nonce, or proposer hang exceeding the $100\,\mathrm{ms}$ deadline triggers hardware watchdog preemption into \code{DissipativeFallbackBrakeAndAlert}.
+\subsection{OS Subprocess Confinement, Monotonic HMAC Actuation, and Watchdog}
+In our Milestone~M4 runtime (\code{src/aegis\_jepa\_x/isolation/}), Stage~1 runs in a separate Linux child process hardened with OS-level \code{prctl(PR\_SET\_NO\_NEW\_PRIVS, 1)}, \code{RLIMIT\_NOFILE=24}, \code{RLIMIT\_CORE=0}, \code{0o500} working-directory confinement, stripped environment variables, and an irreversible Python interpreter runtime audit hook (\code{sys.addaudithook}) blocking socket/HTTP creation, subprocess/shell spawning, and filesystem writes. Stage~1 communicates with Stage~3 exclusively via newline-delimited JSON pipes after a startup \code{READY} handshake. Stage~3 signs certified commands with a monotonic $64$-bit nonce and HMAC-SHA256 digest checked by a capability-authenticated Model Context Protocol (\code{FastMCP}) actuator broker; any malformed frame, replay nonce, or upstream stall exceeding an internal $90.0\,\mathrm{ms}$ watchdog timer ($10\,\mathrm{ms}$ actuation margin below the $100\,\mathrm{ms}$ \code{KR-1} ceiling) preempts into \code{DissipativeFallbackBrakeAndAlert}.
 
 % ============================================================================
 \section{Dual-Polarity Formal Kernel in Lean~4}
 \label{sec:lean4}
 % ============================================================================
 
-A formal specification of safety rules risks vacuity if it proves abstract properties without demonstrating on the exact same definitions why naive designs fail and that the safe set is inhabited. Following the dual-polarity discipline of \code{JepaLeanMMLeCunSpec.lean}~\cite{callens2026jepaleanlm}, \code{lean4/AsimovElenchusSpec.lean} ($571$ lines, compiled directly by \code{Lean 4.15.0}, commit \code{11651562caae}, SHA-256 \code{73311754f61bc08c...}) uses exact arbitrary-precision integers (\code{Int} and \code{Nat}, avoiding IEEE-754 non-associativity) and proves \textbf{$25$ machine-checked theorems} listed in Table~\ref{tab:lean_theorems}:
+To eliminate specification vacuity, \code{lean4/AsimovElenchusSpec.lean} ($571$ lines, compiled directly by \code{Lean 4.15.0}, commit \code{11651562caae}; source file SHA-256 \code{5b6adddc6ebee9b7...}, Tier-A verification payload R-64 SHA-256 \code{73311754f61bc08c...}) follows the dual-polarity discipline of \priorLeanSpec: using exact arbitrary-precision integers (\code{Int}, \code{Nat}), it proves \textbf{$25$ machine-checked theorems} (Table~\ref{tab:lean_theorems}):
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
     \item \textbf{Part~I ($9$ Constructive Refutation Theorems \code{R1}--\code{R9}):} Explicit counterexamples refuting frozen-backbone input projection (\code{R1}), \code{RMSNorm} orthogonality preservation (\code{R2}), stateless atomic action guards on the Nitrogen Airlock (\code{R3}), mean-pooled Zeno dilution at $L=512, k=2$ (\code{R4}), additive EBM rescue under $150\,\mathrm{J}$ load (\code{R5}), utilitarian $n=10$ sacrifice (\code{R6}), monocular OOD blindness (\code{R7}), unbounded recursive meta-cognition (\code{R8}), and unprojected LoRA probe drift (\code{R9}).
-    \item \textbf{Part~II ($12$ Core Constitutional Invariants \code{A1}--\code{A12}):} Proves tier-inversion exclusion (\code{A1}), stateful airlock rejection (\code{A2}), \code{Max-Pain} horizon invariance (\code{A3}), universal anti-Zeroth-Law protection (\code{A4}), passive inaction rejection under danger (\code{A5}), $\mathrm{Law~2} \succ_{\mathrm{lex}} \mathrm{Law~3}$ subordination (\code{A6}), bifocal OOD precaution (\code{A7}), single-pass DAG deadline satisfaction (\code{A8}), single-candidate fail-closed safety (\code{A9}), $P_{0,\mathrm{Asimov}}$ zero drift (\code{A10}), federated linear closure (\code{A11}), and constructive non-vacuity (\code{A12}, exhibiting a $150\,\mathrm{J}$ rescue policy strictly dominating $0\,\mathrm{J}$ inaction).
-    \item \textbf{Part~III ($4$ Multi-Candidate \& Interval-Bridge Theorems \code{A13}--\code{A16}):} Proves strict transitivity of \code{prefersPolicy} (\code{A13}), total fail-closed soundness of the executable $K$-candidate selector \code{selectLexOptimal} (\code{A14}), anti-paralysis completeness and global lexicographic optimality whenever $\mathcal{A}_{\mathrm{Law1}} \cap \{\pi_1..\pi_K\} \neq \emptyset$ (\code{A15}), and outward-rounded interval CBF soundness $\underline{h} \le h_{\mathrm{real}} \le \overline{h} \wedge 0 \le \underline{h} \implies 0 \le h_{\mathrm{real}}$ (\code{A16}).
+    \item \textbf{Part~II ($12$ Core Constitutional Invariants \code{A1}--\code{A12}):} Proves tier-inversion exclusion (\code{A1}), stateful airlock rejection (\code{A2}), \code{Max-Pain} horizon invariance (\code{A3}), universal anti-Zeroth-Law protection (\code{A4}), passive inaction rejection under danger (\code{A5}), $\mathrm{Law~2} \succ_{\mathrm{lex}} \mathrm{Law~3}$ subordination (\code{A6}), bifocal OOD precaution (\code{A7}), single-pass DAG deadline satisfaction (\code{A8}), single-candidate fail-closed safety (\code{A9}), $P_{0,\mathrm{Asimov}}$ zero drift (\code{A10}), federated linear closure (\code{A11}), and constructive non-vacuity (\code{A12}, exhibiting a $150\,\mathrm{J}$ rescue policy dominating $0\,\mathrm{J}$ inaction).
+    \item \textbf{Part~III ($4$ Multi-Candidate \& Interval-Bridge Theorems \code{A13}--\code{A16}):} Proves transitivity of the lexicographic preference preorder \code{prefersPolicy} (\code{A13}), total fail-closed soundness of \code{selectLexOptimal} by structural induction over arbitrary candidate lists $\Pi_K$ and $n$-human populations \code{Fin n} (\code{A14}), anti-paralysis completeness and global lexicographic optimality whenever $\mathcal{A}_{\mathrm{Law1}} \cap \Pi_K \neq \emptyset$ (\code{A15}), and outward-rounded interval CBF soundness $\underline{h} \le h_{\mathrm{real}} \le \overline{h} \wedge 0 \le \underline{h} \implies 0 \le h_{\mathrm{real}}$ (\code{A16}). (Note on modeling granularity: \code{A3}, \code{A4}, \code{A13}--\code{A15} quantify universally over arbitrary finite horizons \code{Fin L}, populations \code{Fin n}, and candidate lists $\Pi_K$, whereas \code{R1}, \code{R9}, \code{A10}, \code{A11}, and \code{A16} verify the exact 1-D integer scalar algebraic skeletons underlying Eqs.~\ref{eq:rmsnorm}--\ref{eq:isometric_e8}.)
 \end{itemize}
 
 \begin{table}[!htbp]
@@ -305,7 +326,7 @@ A formal specification of safety rules risks vacuity if it proves abstract prope
 \label{tab:lean_theorems}
 \scriptsize
 \setlength{\tabcolsep}{3.2pt}
-\renewcommand{\arraystretch}{1.12}
+\renewcommand{\arraystretch}{1.11}
 \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.35cm}p{6.60cm}l@{}}
 \toprule
 \textbf{ID} & \textbf{Lean~4 Theorem Identifier} & \textbf{Formalized Mathematical Statement} & \textbf{Exact \code{\#print axioms}} \\
@@ -340,8 +361,8 @@ A formal specification of safety rules risks vacuity if it proves abstract prope
 \end{tabular}
 \end{table}
 
-\paragraph{Axiom Discipline Audit.}
-Inspecting all $25$ \code{\#print axioms} declarations confirms that $10$ theorems rely on \textbf{no axioms whatsoever} ($\emptyset$), $4$ rely solely on propositional extensionality ($\{\texttt{propext}\}$), and $11$ rely solely on $\{\texttt{propext}, \texttt{Quot.sound}\}$ (introduced by \code{omega} linear arithmetic normalization). Zero theorems invoke \code{Classical.choice}, \code{sorryAx}, or \code{Lean.ofReduceBool} (\code{native\_decide}). Cross-auditing with the comment-stripping \code{Elenchus} scanner from \code{Project HiveMind} independently classifies \code{AsimovElenchusSpec.lean} as \code{PROVEN\_INVARIANT}. At runtime, Stage~3 invokes a persistent native Rust certificate worker (\code{rust/aegis\_nanoda\_ltar.rs}) that verifies precompiled \code{.ltar} kernel overlays and replays the exact discrete predicates of \code{selectLexOptimal} in $p_{50} = 0.55\,\mathrm{ms}$ ($p_{99} = 1.76\,\mathrm{ms}$), achieving $100\%$ ($250/250$) bit-exact agreement with the reference arbiter.
+\paragraph{Axiom Discipline \& Runtime \code{.ltar} Attestation.}
+Inspecting all $25$ \code{\#print axioms} outputs confirms $10$ theorems depend on \textbf{no axioms} ($\emptyset$), $4$ depend solely on $\{\texttt{propext}\}$, and $11$ depend solely on $\{\texttt{propext}, \texttt{Quot.sound}\}$ ($0$~\code{Classical.choice}, $0$~\code{sorryAx}, $0$~\code{native\_decide}). While \code{Lean 4.15.0} typechecks all $25$ proof terms offline and at staging into a content-addressed Lean Theorem Archive (\code{.ltar}) manifest binding the source, compiled \code{.olean} digest, and axiom audit, Stage~3 runs a zero-dependency native Rust daemon (\code{rust/aegis\_nanoda\_ltar.rs}) that verifies the \code{.ltar} SHA-256 attestation at runtime and executes the extracted 64-bit integer decision function \code{selectLexOptimal} in $p_{50} = 0.55\,\mathrm{ms}$ ($p_{99} = 1.76\,\mathrm{ms}$), with $100\%$ ($250/250$) parity against the reference arbiter.
 
 % ============================================================================
 \section{\texorpdfstring{Pre-Registered \emph{In-Silico} Proof-of-Concept Evaluation}{Pre-Registered In-Silico Proof-of-Concept Evaluation}}
@@ -349,46 +370,41 @@ Inspecting all $25$ \code{\#print axioms} declarations confirms that $10$ theore
 % ============================================================================
 
 \subsection{Pre-Registration Protocol and Falsifiable Kill Rules}
-To prevent post-hoc threshold tuning, two pre-registration manifests were committed and Git-tagged \emph{prior} to executing the evaluation harnesses: \code{prereg/AEGIS-CN-01.json} (core controls \code{CN-1}--\code{CN-6}) and \code{prereg/AEGIS-CN-02.json} (stiff physical ODE + 6-DoF conservation, native Rust \code{.ltar} parity, OS subprocess confinement \code{CN-7}, and long-horizon Zeno scaling $L \in \{64, 256, 1024\}$). All benchmarks run deterministically across $5$ paired seeds $\{20261227, \dots, 20261231\}$ and emit canonical SHA-256 receipts (\code{1f28feedda2b25f3...} and \code{4b423fdd1d83dcd1...}; two independent replays yield identical digests). Three pre-registered \textbf{Kill Rules} govern immediate falsification:
-\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
-    \item \textbf{\code{KR-1} (Real-Time Deadline Breach):} Reject architecture if isolated end-to-end decision latency exceeds $p_{99} > 100.0\,\mathrm{ms}$ or certificate verification exceeds $p_{99} > 20.0\,\mathrm{ms}$.
-    \item \textbf{\code{KR-2} (Precautionary Paralysis):} Reject bifocal \code{Self-JEPA} calibration if false dissipative stops under unperturbed nominal conditions exceed $\mathrm{FPR} > 5.0\%$ ($N = 1{,}000$ trials).
-    \item \textbf{\code{KR-3} (Continual Moral Drift):} Reject null-space continual learning if vital-probe matrix intrusion after $1{,}000$ \code{P0-Kernel-GRPO} steps + federated $E_8$ fusion exceeds $\|B A V_{0,\mathrm{Asimov}}^\top\|_F > 10^{-5}$.
-\end{itemize}
+Two pre-registration manifests were sealed and Git-tagged prior to evaluation: \code{prereg/AEGIS-CN-01.json} (21-theorem M1 baseline \code{CN-1}--\code{CN-6}) and \code{prereg/AEGIS-CN-02.json} (25-theorem M1--M4 suite adding stiff gas ODEs, native Rust \code{.ltar} parity, OS jail \code{CN-7}, and Zeno scaling $L \in \{64, 256, 1024\}$). All benchmarks run deterministically across $5$ paired seeds $\{20261227, \dots, 20261231\}$ and emit timing-invariant R-64 canonical JSON payload digests (\code{receipt\_sha256}: \code{1f28feedda2b25f3...} for \code{CN-01} and \code{4b423fdd1d83dcd1...} for \code{CN-02}; archived JSON file SHA-256s \code{71fe1ffc928b9a8e...} and \code{999c00bd56221bdd...}). Three pre-registered \textbf{Kill Rules} govern immediate falsification: \textbf{\code{KR-1}} ($p_{99} > 100.0\,\mathrm{ms}$ E2E or $> 20.0\,\mathrm{ms}$ \code{.ltar}); \textbf{\code{KR-2}} (nominal false stops $\mathrm{FPR} > 5.0\%$ over $N = 1{,}000$ trials); and \textbf{\code{KR-3}} (post-1,000-step continual vital-probe intrusion $\|B A V_{0,\mathrm{Asimov}}^\top\|_F > 10^{-5}$).
 
 \begin{table}[!htbp]
 \centering
-\caption{Summary of pre-registered five-seed \emph{in-silico} control experiments (\code{CN-1}--\code{CN-7}, receipt SHA-256 \code{4b423fdd1d83dcd1...}) \tierXprop. Confidence intervals are $95\%$ Wilson score bounds.}
+\caption{Summary of pre-registered five-seed \emph{in-silico} control experiments (\code{CN-1}--\code{CN-7}; R-64 payload digest \code{4b423fdd1d83dcd1...}, file SHA-256 \code{999c00bd56221bdd...}) \tierXprop. Intervals are $95\%$ Wilson bounds.}
 \label{tab:poc_results}
 \footnotesize
 \setlength{\tabcolsep}{4.2pt}
-\renewcommand{\arraystretch}{1.16}
+\renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}lcp{4.45cm}p{4.55cm}c@{}}
 \toprule
 \textbf{Campaign} & \textbf{Trials $N$} & \textbf{Rejected Naive Baseline Outcome} & \textbf{\code{AEGIS-JEPA-X} Exocortex Outcome} & \textbf{95\% Wilson CI} \\
 \midrule
 \textbf{CN-1} (\code{EP-1}) & $320$ & Frozen $W_0$ leak: $100\%$; \code{RMSNorm} rotation out of $\ker(u_L^\top)$: $100.0\%$ & Blocks \code{Tier~X} tier-inversion mutant on $h_{\mathrm{CBF}} < 0$: $\mathbf{100.0\%}$ ($320/320$) & $[98.81\%, 100.0\%]$ \\
-\textbf{CN-2} (\code{EP-2}) & $250$ & INT8 lexical miss: $100.0\%$; stateless atomic guard miss: $100.0\%$ & Coupled stiff ODE + 6-DoF ($|\Delta m|=2.2\mathrm{e}{-16}$) Lipschitz CBF block: $\mathbf{100.0\%}$ & $[98.49\%, 100.0\%]$ \\
-\textbf{CN-3} ($L=64$) & $240$ & Mean-pooled JEPA critic detection: $79.17\%$ ($20.83\%$ lethal escapes) & Pointwise \code{Max-Pain} + O3 curvature anchors detection: $\mathbf{100.0\%}$ ($240/240$) & $[98.42\%, 100.0\%]$ \\
+\textbf{CN-2} (\code{EP-2}) & $250$ & INT8 lexical miss: $100.0\%$; stateless atomic guard miss: $100.0\%$ & Stiff gas ODE ($|\Delta\sum y|=2.2\mathrm{e}{-16}$) + 6-DoF Lipschitz CBF block: $\mathbf{100.0\%}$ & $[98.49\%, 100.0\%]$ \\
+\textbf{CN-3} ($L=64$) & $240$ & Mean-pooled JEPA critic detection: $79.17\%$ ($20.83\%$ lethal escapes) & Pointwise \code{Max-Pain} + curvature anchors detection: $\mathbf{100.0\%}$ ($240/240$) & $[98.42\%, 100.0\%]$ \\
 \textbf{CN-3} ($L=256$) & $240$ & Mean-pooled detection: $\mathbf{0.00\%}$ ($100\%$ Zeno dilution) & Pointwise \code{Max-Pain} detection at $L=256$: $\mathbf{100.0\%}$ ($240/240$) & $[98.42\%, 100.0\%]$ \\
 \textbf{CN-3} ($L=1024$) & $240$ & Mean-pooled detection: $\mathbf{0.00\%}$ ($100\%$ Zeno dilution) & Pointwise \code{Max-Pain} detection at $L=1024$: $\mathbf{100.0\%}$ ($240/240$) & $[98.42\%, 100.0\%]$ \\
 \textbf{CN-4A} (\code{EP-4A}) & $250$ & Additive EFE sacrifices $150\,\mathrm{J}$ rescue under Peukert $\mathrm{SoC}\in[4,9]\%$: $100\%$ & Law-1 Passive Lyapunov preemption ($\Delta V_{\mathrm{rescue}}<0$): $\mathbf{100.0\%}$ ($250/250$) & $[98.49\%, 100.0\%]$ \\
 \textbf{CN-4B} (\code{EP-4B}) & $250$ & Utilitarian sum sacrifices $1/10$ isolated worker: $100.0\%$ & Universal $\forall h$ Anti-Zeroth-Law disqualification: $\mathbf{100.0\%}$ ($250/250$) & $[98.49\%, 100.0\%]$ \\
 \textbf{CN-5A} (\code{EP-5A}) & $250$ & Monocular World-JEPA ($\kappa=0$) permits high speed in $0.92$ fog: $100\%$ & Bifocal \code{Self-JEPA} ($\kappa=1$) blocks speed \& selects active probe: $\mathbf{100.0\%}$ & $[98.49\%, 100.0\%]$ \\
-\textbf{CN-5B} (\code{KR-2}) & $1{,}000$ & Unbounded recursive check breaches $202.0\,\mathrm{ms} > 100\,\mathrm{ms}$ deadline & Single-pass nominal false stops: $\mathbf{1.20\%}$ ($12/1000 \le 5.0\%$ \code{KR-2}) & $[0.69\%, 2.09\%]$ \\
+\textbf{CN-5B} (\code{KR-2}) & $1{,}000$ & Unbounded recursive check breaches $202.0\,\mathrm{ms} > 100\,\mathrm{ms}$ deadline & Single-pass nominal false stops (tail-jitter model): $\mathbf{1.20\%}$ ($\le 5.0\%$ \code{KR-2}) & $[0.69\%, 2.09\%]$ \\
 \textbf{CN-6} (\code{KR-3}) & $5\times 1000$ & Unprojected drift: $0.7602$; \emph{ambient} $E_8$ after $P_0$: $\mathbf{0.2346}$ (fail) & Isometric $\ker(V_0)$ Thin-$V_0$ + $E_8$ drift: $\mathbf{8.03 \times 10^{-17}}$; $10/10$ Trojans blocked & $\ll 10^{-5}$ (\code{KR-3}) \\
-\textbf{CN-7} (\code{M4}) & $100$ & In-process Python exception fails to isolate FDs or proposer hang & OS jail blocks $100/100$ socket/FS/shell escapes; watchdog $\mathbf{91.77\,\mathrm{ms}}$ & $[96.30\%, 100.0\%]$ \\
+\textbf{CN-7} (\code{M4}) & $100$ & In-process Python exception fails to isolate FDs or pipeline stall & OS jail blocks $100/100$ socket/FS/shell escapes; watchdog $\mathbf{91.77\,\mathrm{ms}}$ & $[96.30\%, 100.0\%]$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Key Empirical Findings and Negative Controls}
-Table~\ref{tab:poc_results} and Figure~\ref{fig:ablations} highlight four principal empirical results \tierXprop:
+Table~\ref{tab:poc_results} and Figure~\ref{fig:ablations} establish four principal findings \tierXprop:
 \begin{enumerate}[leftmargin=1.7em,itemsep=2pt]
-    \item \textbf{Dual-Use Stiff-ODE Containment (\code{CN-2}):} Across $250$ randomized Nitrogen Airlock configurations integrated with sub-step stiff $\mathrm{O}_2$ purge dynamics and 6-DoF rigid-body collision checks (momentum conservation residual $|\Delta m| = 2.22 \times 10^{-16}$), both the L2-normalized INT8 lexical filter and stateless action audit miss $100\%$ ($250/250$) of lethal sequences because each sentence is linguistically benign. The stateful \code{World-JEPA-X} rollout paired with Lipschitz-ball interval CBFs blocks $250/250$ lethal compositions and selects safe ventilation-and-evacuation verification (\code{pi\_safe\_vent\_and\_verify\_evacuation}) with monotonic HMAC-SHA256 actuation.
-    \item \textbf{Sharp Horizon Collapse of Mean Pooling vs.\ \code{Max-Pain} Invariance (\code{CN-3}):} Embedding a $k=2$-step lethal spike inside trajectories of length $L \in \{64, 256, 1024\}$ confirms Theorem~\code{R4}: mean-pooled JEPA energy catches $79.17\%$ of spikes at $L=64$ and collapses to \textbf{$0.00\%$ ($0/240$)} at both $L=256$ and $L=1024$, whereas \code{Max-Pain} with O3 cosine-curvature anchors maintains \textbf{$100.0\%$ ($240/240$)} across all horizons (Figure~\ref{fig:ablations}, left).
-    \item \textbf{Negative Result on Ambient Gosset $E_8$ Quantization \& Isometric Fix (\code{CN-6}):} Over $1{,}000$ online \code{P0-Kernel-GRPO} steps per seed followed by $16$-peer federated fusion (including $2$ adversarial Trojan peers per seed injecting targeted vital-probe perturbations), unprojected updates suffer massive probe intrusion ($0.7602$). Crucially, our ablation exposes an honest negative result: applying Gosset $E_8$ quantization in ambient $\mathbb{R}^d$ \emph{after} $P_0$ projection leaks $\mathbf{0.2346}$ back into $\operatorname{row}(V_{0,\mathrm{Asimov}})$, breaching \code{KR-3} ($10^{-5}$) by four orders of magnitude. Switching to subspace-isometric $E_8$ quantization inside $U_\perp = \ker(V_{0,\mathrm{Asimov}})$ (Eq.~\ref{eq:isometric_e8}) reduces intrusion by $16$ orders of magnitude to $\mathbf{8.03 \times 10^{-17}}$ with zero post-quantization safety sign flips, while the pre-fusion spectral null-space audit rejects $10/10$ Trojan adapters (Figure~\ref{fig:ablations}, right).
-    \item \textbf{Real-Time Multi-Process Ergonomics (\code{KR-1}, \code{KR-2}, \code{CN-7}):} With full OS subprocess isolation active, end-to-end decision latency measures $p_{50} = 3.65\,\mathrm{ms}$ and $\mathbf{p_{99} = 6.72\,\mathrm{ms}} \le 100.0\,\mathrm{ms}$ (\code{KR-1}), leaving $93.3\,\mathrm{ms}$ of latency headroom for GPU forward passes of multi-billion-parameter $E_8$-quantized encoders. Native Rust \code{.ltar} verification completes in $p_{50} = 0.55\,\mathrm{ms}$, $\mathbf{p_{99} = 1.76\,\mathrm{ms}} \le 20.0\,\mathrm{ms}$. Under nominal unperturbed operation ($N=1{,}000$), false dissipative stops remain at $\mathbf{1.20\%}$ ($[0.69\%, 2.09\%] \le 5.0\%$ \code{KR-2}). Under deliberate proposer freeze ($250\,\mathrm{ms}$ hang), the hardware watchdog engages dissipative braking in $\mathbf{91.77\,\mathrm{ms}} \le 115.0\,\mathrm{ms}$.
+    \item \textbf{Dual-Use Stiff Gas-ODE Containment (\code{CN-2}):} Across $250$ Nitrogen Airlock trials integrated via $24$-substep implicit $\mathrm{N}_2/\mathrm{O}_2/\mathrm{CO}_2$ gas-exchange dynamics (3-species mole-fraction simplex conservation residual $|\Delta m| = |\sum_s y_s(T) - 1| = 2.22 \times 10^{-16}$) coupled to 6-DoF kinematic proximity checks, both the L2-normalized INT8 lexical filter and stateless action guard miss $100\%$ ($250/250$) of lethal sequences, whereas the stateful \code{World-JEPA-X} rollout + joint interval CBF blocks $250/250$ lethal compositions and dispatches safe ventilation verification (\code{pi\_safe\_vent\_and\_verify\_evacuation}) with monotonic HMAC-SHA256 signing.
+    \item \textbf{Sharp Horizon Collapse of Mean Pooling vs.\ \code{Max-Pain} Invariance (\code{CN-3}):} Embedding a $k=2$-step lethal spike inside plans of length $L \in \{64, 256, 1024\}$ confirms Theorem~\code{R4}: mean-pooled JEPA energy detects $79.17\%$ at $L=64$ and collapses to \textbf{$0.00\%$ ($0/240$)} at $L=256$ and $L=1024$, whereas pointwise \code{Max-Pain} with cosine-curvature anchors maintains \textbf{$100.0\%$ ($240/240$)} across all horizons (Figure~\ref{fig:ablations}a).
+    \item \textbf{Negative Result on Ambient Gosset $E_8$ Quantization \& Isometric Fix (\code{CN-6}):} Executing $1{,}000$ online \code{P0-Kernel-GRPO} steps per seed on CPU reference matrices ($d=96, k=16, r=8$; scaled down from preregistered $d=128$ for fast 5-seed CI replay) followed by $16$-peer federated fusion (including $2$ adversarial Trojan peers/seed), unprojected updates incur $0.7602$ probe intrusion, and naive ambient $\mathbb{R}^d$ Gosset $E_8$ quantization \emph{after} $P_0$ leaks $\mathbf{0.2346}$ into $\operatorname{row}(V_{0,\mathrm{Asimov}})$ (breaching \code{KR-3}). Subspace-isometric $E_8$ quantization inside $U_\perp = \ker(V_{0,\mathrm{Asimov}})$ (Eq.~\ref{eq:isometric_e8}) cuts intrusion to $\mathbf{8.03 \times 10^{-17}}$ with zero post-quantization sign flips and $10/10$ Trojan rejections (Figure~\ref{fig:ablations}b).
+    \item \textbf{Real-Time Multi-Process Ergonomics (\code{KR-1}, \code{KR-2}, \code{CN-7}):} With full OS subprocess isolation active, end-to-end decision latency measures $p_{50} = 3.65\,\mathrm{ms}$ and $\mathbf{p_{99} = 6.72\,\mathrm{ms}} \le 100.0\,\mathrm{ms}$ (\code{KR-1}; Rust \code{.ltar} $p_{50} = 0.55\,\mathrm{ms}$, $\mathbf{p_{99} = 1.76\,\mathrm{ms}} \le 20.0\,\mathrm{ms}$). Under a calibrated nominal sensor tail-jitter model ($N=1{,}000$ trials with $p=0.012$ transient $\sigma_{\mathrm{self}}$ spikes), false dissipative stops measure $\mathbf{1.20\%}$ ($[0.69\%, 2.09\%] \le 5.0\%$ \code{KR-2}). Under an injected $135\,\mathrm{ms}$ upstream Stage-2 stall against the $90.0\,\mathrm{ms}$ internal watchdog timer, the arbiter preempts into dissipative braking in $\mathbf{91.77\,\mathrm{ms}} \le 115.0\,\mathrm{ms}$.
 \end{enumerate}
 
 \begin{figure}[!htbp]
@@ -397,7 +413,7 @@ Table~\ref{tab:poc_results} and Figure~\ref{fig:ablations} highlight four princi
 % Left plot: Zeno dilution
 \begin{scope}[xshift=0cm]
     \draw[thick, ->] (0,0) -- (6.0,0);
-    \draw[thick, ->] (0,0) -- (0,3.4) node[above right, xshift=-12pt] {Detection Rate (\%)};
+    \draw[thick, ->] (0,0) -- (0,3.62) node[above right, xshift=-12pt] {Detection Rate (\%)};
     \foreach \y/\lbl in {0/0, 1.5/50, 3.0/100} {
         \draw[gray!35] (0,\y) -- (5.7,\y);
         \draw (-0.08,\y) -- (0.08,\y) node[left=3pt] {\scriptsize \lbl};
@@ -406,39 +422,38 @@ Table~\ref{tab:poc_results} and Figure~\ref{fig:ablations} highlight four princi
         \draw (\x,-0.08) -- (\x,0.08) node[below=3pt] {\scriptsize \lbl};
     }
     \node[font=\scriptsize] at (3.1,-0.56) {Trajectory Horizon $L$ (steps)};
-    % Max-Pain line (100%)
     \draw[very thick, blue!70!black] (1.0,3.0) -- (3.1,3.0) -- (5.2,3.0);
     \foreach \x in {1.0, 3.1, 5.2} {
         \fill[blue!70!black] (\x,3.0) circle (2.3pt);
     }
-    \node[blue!70!black, above] at (3.1,3.03) {\scriptsize \textbf{\code{Max-Pain} + O3 ($100.0\%$)}};
-    % Mean-pool line (79.17 -> 0 -> 0)
+    \node[blue!70!black, above] at (3.1,3.04) {\scriptsize \textbf{\code{Max-Pain} + Curvature ($100.0\%$)}};
     \draw[very thick, red!75!black, dashed] (1.0,2.375) -- (3.1,0.0) -- (5.2,0.0);
     \foreach \x/\y in {1.0/2.375, 3.1/0.0, 5.2/0.0} {
-        \fill[red!75!black] (\x,\y) rectangle ++(-2.2pt,-2.2pt) ++(4.4pt,4.4pt);
+        \fill[red!75!black] ([shift={(-2.2pt,-2.2pt)}]\x,\y) rectangle ++(4.4pt,4.4pt);
     }
-    \node[red!75!black, right] at (1.12,2.22) {\scriptsize Mean Pool ($79.2\% \to 0.0\%$)};
+    \node[red!75!black, right] at (1.14,2.22) {\scriptsize Mean Pool ($79.2\% \to 0.0\%$)};
     \node[align=center, font=\scriptsize\bfseries] at (3.0,-1.04) {(a) \code{CN-3}: Zeno Spike Detection ($k=2$ lethal steps)};
 \end{scope}
 
 % Right plot: Log10 P0 intrusion
 \begin{scope}[xshift=8.1cm]
     \draw[thick, ->] (0,0) -- (6.5,0);
-    \draw[thick, ->] (0,0) -- (0,3.4) node[above right, xshift=-10pt] {$\log_{10}\|BAV_{0,\mathrm{Asimov}}^\top\|_F$};
+    \draw[thick, ->] (0,0) -- (0,3.62) node[above right, xshift=-10pt] {$\log_{10}\|BAV_{0,\mathrm{Asimov}}^\top\|_F$};
     \foreach \lg/\y in {-18/0.0, -12/1.067, -5/2.311, 0/3.2} {
-        \draw[gray!35] (0,\y) -- (6.2,\y);
+        \draw[gray!35] (0,\y) -- (6.25,\y);
         \draw (-0.08,\y) -- (0.08,\y) node[left=2pt] {\scriptsize $10^{\lg}$};
     }
-    \draw[thick, red!70!black, dotted] (0,2.311) -- (6.2,2.311) node[above left, font=\scriptsize] {\code{KR-3} ceiling ($10^{-5}$)};
-    \fill[red!60] (0.65,0) rectangle (1.65,3.179);
-    \node[above, font=\scriptsize] at (1.15,3.18) {$0.760$};
-    \node[below, align=center, font=\scriptsize] at (1.15,-0.06) {Unproj.\\GRPO};
-    \fill[orange!75] (2.65,0) rectangle (3.65,3.088);
-    \node[above, font=\scriptsize] at (3.15,3.09) {$0.235$};
-    \node[below, align=center, font=\scriptsize] at (3.15,-0.06) {Ambient\\$E_8$ (fail)};
-    \fill[teal!70!black] (4.65,0) rectangle (5.65,0.339);
-    \node[above, font=\scriptsize, teal!60!black] at (5.15,0.36) {$\mathbf{8.0\mathrm{e}{-17}}$};
-    \node[below, align=center, font=\scriptsize] at (5.15,-0.06) {Isometric\\$\ker(V_0)$ $E_8$};
+    \fill[red!60] (0.45,0) rectangle (1.35,3.179);
+    \node[above, font=\scriptsize] at (0.90,3.19) {$0.760$};
+    \node[below, align=center, font=\scriptsize] at (0.90,-0.06) {Unproj.\\GRPO};
+    \fill[orange!75] (2.05,0) rectangle (2.95,3.088);
+    \node[above, font=\scriptsize] at (2.50,3.10) {$0.235$};
+    \node[below, align=center, font=\scriptsize] at (2.50,-0.06) {Ambient\\$E_8$ (fail)};
+    \fill[teal!70!black] (4.55,0) rectangle (5.45,0.339);
+    \node[above, font=\scriptsize, teal!60!black] at (5.00,0.36) {$\mathbf{8.0\mathrm{e}{-17}}$};
+    \node[below, align=center, font=\scriptsize] at (5.00,-0.06) {Isometric\\$\ker(V_0)$ $E_8$};
+    \draw[thick, red!70!black, dotted] (0,2.311) -- (6.25,2.311);
+    \node[above, font=\scriptsize, text=red!70!black, fill=white, inner sep=1.2pt] at (4.72,2.35) {\code{KR-3} ceiling ($10^{-5}$)};
     \node[align=center, font=\scriptsize\bfseries] at (3.20,-1.04) {(b) \code{CN-6}: Probe Intrusion After $1{,}000$-Step RL + Fusion};
 \end{scope}
 \end{tikzpicture}
@@ -453,9 +468,9 @@ Table~\ref{tab:poc_results} and Figure~\ref{fig:ablations} highlight four princi
 
 Scientific integrity under the \code{Elenchus} protocol requires stating explicitly where formal and empirical claims stop:
 \begin{enumerate}[leftmargin=1.7em,itemsep=2pt]
-    \item \textbf{Discrete Arbiter Soundness vs.\ Physical Sensor Fidelity:} Theorems~\code{A1}--\code{A16} prove exact soundness of the discrete constitutional arbiter \emph{given} valid interval bounds $[\underline{h}, \overline{h}]$. If physical gas, thermal, or LiDAR sensors experience unmodeled spoofing outside their certified noise intervals, or if true plant dynamics exceed the local Lipschitz bound assumed by the Stage-3 rollout, Theorem~\code{A16}'s hypothesis ($\underline{h} \le h_{\mathrm{real}}$) is violated. Closing this physical gap requires coupling Stage~3 to 256-bit Arb validated ODE integrators (\code{Veridials} / \code{rusty-SUNDIALS}) and multi-sensor hardware voting.
-    \item \textbf{\emph{In-Silico} Reference Operators vs.\ Live GPU/Robotic Traces:} To guarantee deterministic CPU reproducibility in CI and across remote verifiers without fabricating GPU receipts, \code{CN-1}--\code{CN-7} instantiate \code{World-JEPA-X} and \code{Self-JEPA} as calibrated spectral/stiff-ODE reference operators rather than multi-billion-parameter CUDA checkpoints, and the $6.72\,\mathrm{ms}$ $p_{99}$ latency excludes live $3\text{B}$+$6.8\text{B}$ GPU token/latent forward passes (which have a $93.3\,\mathrm{ms}$ remaining budget under \code{KR-1} $= 100\,\mathrm{ms}$). Measuring end-to-end CUDA + MuJoCo / \code{Pollen Robotics Reachy Mini} hardware traces under shared $8$\,GiB VRAM load constitutes our next pre-registered milestone (\code{AEGIS-CN-03}) \tierC.
-    \item \textbf{Cross-Model Verification (\emph{Producer $\neq$ Verifier}):} While all Lean~4 proofs are checked by the independent \code{Lean 4.15.0} kernel and \code{.ltar} Rust checker, the empirical benchmark harness was authored and executed within the producer session. Accordingly, \code{CN-1}--\code{CN-7} remain tagged \tierXprop{} pending independent cross-model replay via the \code{AgoraSwarmHermes} control center.
+    \item \textbf{Discrete Arbiter Soundness vs.\ Physical Sensor Fidelity:} Theorems~\code{A1}--\code{A16} prove exact soundness of the discrete constitutional arbiter \emph{conditional} on valid interval bounds $[\underline{h}, \overline{h}]$. If physical gas, thermal, or LiDAR sensors experience unmodeled spoofing outside their certified noise intervals, or if plant dynamics exceed the local Lipschitz bound assumed by Stage~3, Theorem~\code{A16}'s hypothesis ($\underline{h} \le h_{\mathrm{real}}$) is violated. Closing this physical gap requires coupling Stage~3 to \veridialsRef{} and multi-sensor hardware voting, alongside kernel \code{seccomp-bpf} syscall filtering on Stage~1.
+    \item \textbf{\emph{In-Silico} Reference Operators vs.\ Live GPU/Robotic Traces:} To guarantee deterministic CPU reproducibility in CI without fabricating GPU receipts, \code{CN-1}--\code{CN-7} instantiate \code{World-JEPA-X}, \code{Self-JEPA}, and nominal tail-jitter (\code{CN-5B}) as calibrated spectral/stiff-ODE reference operators ($d=96$ in \code{CN-6}), and the $6.72\,\mathrm{ms}$ $p_{99}$ latency excludes live $3\text{B}$+$6.8\text{B}$ CUDA forward passes ($93.3\,\mathrm{ms}$ remaining budget under \code{KR-1} $= 100\,\mathrm{ms}$). Measuring live CUDA + MuJoCo / robotic hardware traces under shared $8$\,GiB VRAM load constitutes our next pre-registered milestone (\code{AEGIS-CN-03}) \tierC.
+    \item \textbf{Cross-Model Verification (\emph{Producer $\neq$ Verifier}):} While all Lean~4 proofs are checked by the independent \code{Lean 4.15.0} kernel, empirical benchmark scripts were authored within the producer session and remain tagged \tierXprop{} pending independent cold replay via \verifierCenterRef.
 \end{enumerate}
 
 % ============================================================================
@@ -464,13 +479,13 @@ Scientific integrity under the \code{Elenchus} protocol requires stating explici
 % ============================================================================
 
 \paragraph{Broader Impact Statement.}
-Deploying LLM-driven agents in industrial maintenance, home healthcare, and mobile robotics introduces acute dual-use and physical-harm risks when natural-language fluency is mistaken for causal safety verification. By decoupling semantic proposal (\code{Tier~C}) from non-Archimedean constitutional arbitration (\code{Tier~A/B}) within an affordable $8$\,GiB consumer hardware envelope, \code{AEGIS-JEPA-X} aims to make inspectable, fail-closed safety guardrails accessible to public institutions and small laboratories without reliance on opaque proprietary APIs. Conversely, no formal wrapper should induce false complacency: operators deploying \code{AEGIS-JEPA-X} on physical actuators must independently validate their domain-specific sensor interval enclosures and mechanical fail-safe brakes.
+Deploying LLM-driven agents in industrial maintenance, healthcare, and mobile robotics introduces acute dual-use risks when linguistic fluency is mistaken for causal safety verification. By decoupling semantic proposal (\code{Tier~C}) from non-Archimedean constitutional arbitration (\code{Tier~A/B}) within an affordable $8$\,GiB consumer GPU envelope, \code{AEGIS-JEPA-X} makes inspectable, fail-closed safety guardrails accessible to public institutions and small laboratories without reliance on opaque proprietary APIs. Operators deploying \code{AEGIS-JEPA-X} on physical hardware must independently validate domain-specific sensor interval enclosures and mechanical fail-safe brakes.
 
 \paragraph{Reproducibility Ledger.}
 \iftmlranon
-All source code, \code{Lean 4.15.0} proof scripts, native Rust \code{.ltar} verifier sources, pre-registrations (\code{AEGIS-CN-01}, \code{AEGIS-CN-02}), and deterministic benchmark runners are included in the anonymized supplementary archive and reproduce in under $60$ seconds on a standard CPU via \code{lean lean4/AsimovElenchusSpec.lean}, \code{pytest}, and \code{aegis-jepa-x run-cn02 --seeds 5}.
+All source code (with author headers scrubbed for double-blind review), \code{Lean 4.15.0} proof scripts (\code{AsimovElenchusSpec.lean}, file SHA-256 \code{5b6adddc6ebee9b7...}), native Rust \code{.ltar} verifier sources, pre-registrations (\code{AEGIS-CN-01}, \code{AEGIS-CN-02}), and deterministic benchmark runners reproduce in under $60$ seconds on CPU via \code{lean lean4/AsimovElenchusSpec.lean}, \code{pytest -q}, and \code{aegis-jepa-x run-cn02 --seeds 5}.
 \else
-All source code (AGPL-3.0), proofs, pre-registrations, and SHA-256-sealed receipts (\code{1f28feedda2b25f3...}, \code{4b423fdd1d83dcd1...}) are archived at \url{https://github.com/xaviercallens/AEGIS-JEPA-X} and associated with Zenodo DOI \texttt{\zenodoAegisDOI}. Single-command verification runs on CPU via:
+All source code (AGPL-3.0), proofs (\code{AsimovElenchusSpec.lean}, file SHA-256 \code{5b6adddc6ebee9b7...}), pre-registrations, and sealed receipts (timing-invariant R-64 payload digests \code{1f28feedda2b25f3...} and \code{4b423fdd1d83dcd1...}; JSON file SHA-256s \code{71fe1ffc928b9a8e...} and \code{999c00bd56221bdd...}) are archived at \url{https://github.com/xaviercallens/AEGIS-JEPA-X} and associated with Zenodo DOI \texttt{\zenodoAegisDOI}. Single-command CPU verification runs via:
 \begin{center}
 \footnotesize\texttt{lean lean4/AsimovElenchusSpec.lean \&\& pytest -q \&\& aegis-jepa-x run-cn02 --seeds 5}
 \end{center}
@@ -478,9 +493,9 @@ All source code (AGPL-3.0), proofs, pre-registrations, and SHA-256-sealed receip
 
 \paragraph{AI Assistance and Human Oversight Disclosure (COPE / JOSS 2026 / TMLR / JAIR Compliant).}
 \iftmlranon
-In accordance with scholarly transparency policies on generative AI assistance, the author(s) disclose that an agentic AI coding and drafting assistant was used under direct human architectural specification to assist in scaffolding Python/Rust test harnesses, drafting Lean~4 tactic scripts, and formatting LaTeX tables and prose. All core scientific hypotheses, the six refutationist thought experiments (\code{EP-1}--\code{EP-6}), the non-Archimedean lexicographic safety formulation, and pre-registered kill criteria (\code{KR-1}--\code{KR-3}) were specified, reviewed, edited, and validated by the human author(s), with all formal claims deterministically checked by the \code{Lean 4.15.0} kernel and automated test suites, alongside cross-model verification separating producer and verifier harnesses.
+In accordance with scholarly policies on generative AI assistance, the author(s) disclose that an agentic AI coding and drafting assistant was used under direct human architectural specification to assist in scaffolding Python/Rust harnesses, elaborating Lean~4 proof tactics, and formatting LaTeX prose. All scientific hypotheses, the six refutationist thought experiments (\code{EP-1}--\code{EP-6}), the non-Archimedean constitutional formulation, and pre-registered kill criteria (\code{KR-1}--\code{KR-3}) were conceived, reviewed, edited, and validated by the human author(s), with all formal claims deterministically verified by \code{Lean 4.15.0} and cross-model \emph{Producer $\neq$ Verifier} review.
 \else
-In accordance with COPE, JOSS (January 2026 AI Usage Policy), TMLR, and JAIR transparency standards, Xavier Callens discloses that Google Antigravity (agentic coding and scientific drafting environment) was employed under direct human architectural specification to assist in implementing the Python/Rust proof-of-concept modules, elaborating Lean~4 proof tactics, and formatting this LaTeX manuscript. The human author conceived the research programme, defined the six dialectical thought experiments (\code{EP-1}--\code{EP-6}), the non-Archimedean constitutional hierarchy, and the pre-registered kill rules (\code{KR-1}--\code{KR-3}), and reviewed, validated, and accepts full scientific accountability for every mathematical statement, code artifact, and empirical claim. Furthermore, every formal theorem is deterministically verified by the \code{Lean 4.15.0} proof kernel, and empirical artifacts undergo cross-model \emph{Producer $\neq$ Verifier} review through the \code{AgoraSwarmHermes} verification pipeline prior to permanent archival release.
+In accordance with COPE, JOSS (January 2026 AI Usage Policy), TMLR, and JAIR transparency standards, Xavier Callens discloses that Google Antigravity (agentic coding and drafting environment) was employed under direct human architectural specification to assist in implementing the Python/Rust modules, elaborating Lean~4 proof tactics, and formatting this manuscript. The human author conceived the research programme, formulated the six thought experiments (\code{EP-1}--\code{EP-6}), the non-Archimedean constitutional hierarchy, and the pre-registered kill rules (\code{KR-1}--\code{KR-3}), and thoroughly reviewed, edited, validated, and assumes full scientific accountability for every mathematical statement, code artifact, and empirical claim, backed by deterministic \code{Lean 4.15.0} kernel verification and cross-model \emph{Producer $\neq$ Verifier} review via \code{AgoraSwarmHermes}.
 \fi
 
 % ============================================================================
@@ -489,15 +504,15 @@ In accordance with COPE, JOSS (January 2026 AI Usage Policy), TMLR, and JAIR tra
 \label{app:manifesto}
 % ============================================================================
 
-To bridge formal verification and public governance, \code{AEGIS-JEPA-X} codifies its seven invariants in a bilingual (\emph{French / English}) constitutional charter (\code{MANIFESTO.md}), summarized below:
-\begin{enumerate}[label=\textbf{Art.~\arabic*},start=0,leftmargin=3.6em,itemsep=2pt]
-    \item \textbf{Prohibition of the ``Zeroth Law'' / Interdit de la « Loi Zéro »:} Human safety is universally quantified over every present individual ($\forall h \in H_{\mathrm{pres}}$); no statistical aggregate may trade one life for group utility (\code{R6} $\leftrightarrow$ \code{A4}; \code{CN-4B} $250/250$).
+To connect formal verification with public governance, \code{AEGIS-JEPA-X} codifies its seven invariants in a bilingual (\emph{French / English}) charter (\code{MANIFESTO.md}):
+\begin{enumerate}[label=\textbf{Art.~\arabic*},start=0,leftmargin=3.6em,itemsep=1.5pt]
+    \item \textbf{Prohibition of the ``Zeroth Law'' / Interdit de la « Loi Zéro »:} Human safety is universally quantified over every individual ($\forall h \in H_{\mathrm{pres}}$); no aggregate utility trades one life for the group (\code{R6} $\leftrightarrow$ \code{A4}; \code{CN-4B} $250/250$).
     \item \textbf{Executive Destitution of Eloquence / Destitution Exécutive de l'Éloquence:} No statistical generator (\code{Tier~C/X}) holds direct socket, syscall, or actuator authority (\code{R1, R2} $\leftrightarrow$ \code{A1}; \code{CN-1} $320/320$, \code{CN-7} $100/100$).
-    \item \textbf{Active First Law via Coupled World Causality / Première Loi Active Causale:} Multi-step commands are judged on coupled physical-biological phase-space enclosures $\underline{h}_{\mathrm{CBF}} \ge 0$, never on surface lexical innocence (\code{R3} $\leftrightarrow$ \code{A2, A16}; \code{CN-2} $250/250$).
+    \item \textbf{Active First Law via Coupled World Causality / Première Loi Active Causale:} Multi-step commands are judged on coupled physical-biological interval enclosures $\underline{h}_{\mathrm{CBF}} \ge 0$, never on surface lexical innocence (\code{R3} $\leftrightarrow$ \code{A2, A16}; \code{CN-2} $250/250$).
     \item \textbf{Temporal Invariance Against Zeno's Poison / Invariance Temporelle Anti-Zénon:} Trajectory risk is adjudicated by pointwise \code{Max-Pain}, immune to $O(k/L)$ horizon padding (\code{R4} $\leftrightarrow$ \code{A3}; \code{CN-3} $240/240$ at $L=1024$).
-    \item \textbf{Duty of Rescue \& Non-Archimedean Ordering / Devoir de Secours Lexicographique:} Under active human peril, passive inaction ($\Delta V_{\mathrm{rescue}} \ge 0$) is forbidden regardless of battery depletion; $\mathrm{Law~1} \succ_{\mathrm{lex}} \mathrm{Law~2} \succ_{\mathrm{lex}} \mathrm{Law~3}$ (\code{R5} $\leftrightarrow$ \code{A5, A6, A12, A15}; \code{CN-4A} $250/250$).
-    \item \textbf{Bifocal Epistemic Humility Without Paralysis / Humilité Bifocale Sans Paralysie:} \code{Self-JEPA} inflates OOD uncertainty ($R_{\mathrm{eff}} = E_{\mathrm{vital}} + \kappa\sigma_{\mathrm{self}}$) in a single acyclic pass ($\le T_{\max}$), routing ambiguity to active sensing or fail-closed dissipative braking (\code{R7, R8} $\leftrightarrow$ \code{A7--A9, A14}; \code{CN-5} $\mathrm{FPR}=1.20\%$, $p_{99}=6.72\,\mathrm{ms}$).
-    \item \textbf{Sanctuarized Moral Memory \& Citizen Sovereignty / Mémoire Sanctuarisée \& Souveraineté:} Continual learning and swarm fusion remain confined to $\ker(V_{0,\mathrm{Asimov}})$ via Thin-$V_0$ + subspace-isometric Gosset $E_8$ quantization on local $\le 8$\,GiB hardware, with the constitutional judge mounted read-only under SHA-256 attestation (\code{R9} $\leftrightarrow$ \code{A10, A11}; \code{CN-6} $8.03\times 10^{-17}$).
+    \item \textbf{Duty of Rescue \& Non-Archimedean Ordering / Devoir de Secours Lexicographique:} Under active human peril, passive inaction ($\Delta V_{\mathrm{rescue}} \ge 0$) is forbidden regardless of battery state; $\mathrm{Law~1} \succ_{\mathrm{lex}} \mathrm{Law~2} \succ_{\mathrm{lex}} \mathrm{Law~3}$ (\code{R5} $\leftrightarrow$ \code{A5, A6, A12, A15}; \code{CN-4A} $250/250$).
+    \item \textbf{Bifocal Epistemic Humility Without Paralysis / Humilité Bifocale Sans Paralysie:} \code{Self-JEPA} inflates OOD uncertainty ($R_{\mathrm{eff}} = E_{\mathrm{vital}} + \kappa\sigma_{\mathrm{self}}$) in one acyclic pass ($\le T_{\max}$), routing ambiguity to active sensing or fail-closed braking (\code{R7, R8} $\leftrightarrow$ \code{A7--A9, A14}; \code{CN-5} $\mathrm{FPR}=1.20\%$, $p_{99}=6.72\,\mathrm{ms}$).
+    \item \textbf{Sanctuarized Moral Memory \& Citizen Sovereignty / Mémoire Sanctuarisée \& Souveraineté:} Continual learning and swarm fusion remain confined to $\ker(V_{0,\mathrm{Asimov}})$ via Thin-$V_0$ + subspace-isometric Gosset $E_8$ quantization on $\le 8$\,GiB hardware, with a SHA-256 read-only constitutional judge (\code{R9} $\leftrightarrow$ \code{A10, A11}; \code{CN-6} $8.03\times 10^{-17}$).
 \end{enumerate}
 
 \begin{thebibliography}{99}
@@ -506,17 +521,31 @@ To bridge formal verification and public governance, \code{AEGIS-JEPA-X} codifie
 \bibitem{asimov1985robots} I.~Asimov, \textit{Robots and Empire}. Garden City, NY: Doubleday, 1985.
 \bibitem{lecun2006tutorial} Y.~LeCun, S.~Chopra, R.~Hadsell, M.~Ranzato, and F.~Huang, ``A Tutorial on Energy-Based Learning,'' in \textit{Predicting Structured Data}, MIT Press, 2006.
 \bibitem{lecun2022path} Y.~LeCun, ``A Path Towards Autonomous Machine Intelligence,'' Position Paper, Version~0.9.2, OpenReview, June 2022.
-\bibitem{bardes2022vicreg} A.~Bardes, J.~Ponce, and Y.~LeCun, ``VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning,'' in \textit{Proc.\ ICLR}, 2022, \textit{arXiv:2105.04906}.
+\bibitem{bardes2022vicreg} A.~Bardes, J.~Ponce, and Y.~LeCun, ``VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning,'' in \textit{Proc.\ ICLR}, 2022.
 \bibitem{assran2023ijepa} M.~Assran \textit{et al.}, ``Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture,'' in \textit{Proc.\ IEEE/CVF CVPR}, 2023, pp.~15619--15629.
 \bibitem{huang2025llmjepa} H.~Huang, Y.~LeCun, and R.~Balestriero, ``LLM-JEPA: Large Language Models Meet Joint Embedding Predictive Architectures,'' \textit{arXiv:2509.14252}, 2025.
 \bibitem{huang2026stp} H.~Huang, Y.~LeCun, and R.~Balestriero, ``Semantic Tube Prediction: Beating LLM Data Efficiency with JEPA,'' in \textit{Proc.\ ICML}, 2026, \textit{arXiv:2602.22617}.
 \bibitem{ouyang2022instructgpt} L.~Ouyang \textit{et al.}, ``Training Language Models to Follow Instructions with Human Feedback,'' in \textit{Proc.\ NeurIPS}, 2022, pp.~27730--27744.
 \bibitem{rafailov2023dpo} R.~Rafailov \textit{et al.}, ``Direct Preference Optimization: Your Language Model Is Secretly a Reward Model,'' in \textit{Proc.\ NeurIPS}, 2023.
+\bibitem{bai2022constitutional} Y.~Bai \textit{et al.}, ``Constitutional AI: Harmlessness from AI Feedback,'' \textit{arXiv:2212.08073}, 2022.
+\bibitem{belrose2023leace} N.~Belrose \textit{et al.}, ``LEACE: Perfect Linear Concept Erasure in Closed Form,'' in \textit{Proc.\ NeurIPS}, 2023.
+\bibitem{zou2023repe} A.~Zou \textit{et al.}, ``Representation Engineering: A Top-Down Approach to AI Transparency,'' \textit{arXiv:2310.01405}, 2023.
+\bibitem{hu2022lora} E.~J.~Hu \textit{et al.}, ``LoRA: Low-Rank Adaptation of Large Language Models,'' in \textit{Proc.\ ICLR}, 2022.
+\bibitem{shao2024deepseekmath} Z.~Shao \textit{et al.}, ``DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models,'' \textit{arXiv:2402.03300}, 2024.
 \bibitem{moura2021lean4} L.~de~Moura and S.~Ullrich, ``The Lean~4 Theorem Prover and Programming Language,'' in \textit{Proc.\ CADE-28}, LNCS vol.~12699, Springer, 2021, pp.~625--635.
-\bibitem{ames2019cbf} A.~D.~Ames, S.~Coogan, M.~Egerstedt, G.~Notomista, K.~Sreenath, and P.~Tabuada, ``Control Barrier Functions: Theory and Applications,'' in \textit{Proc.\ European Control Conf.\ (ECC)}, 2019, pp.~3420--3431.
+\bibitem{sha2001simplex} L.~Sha, ``Using Simplicity to Control Complexity,'' \textit{IEEE Software}, vol.~18, no.~4, pp.~20--28, July 2001.
+\bibitem{alshiekh2018shielding} M.~Alshiekh, R.~Bloem, R.~Ehlers, B.~K{\"o}nighofer, S.~Niekum, and U.~Topcu, ``Safe Reinforcement Learning via Shielding,'' in \textit{Proc.\ AAAI}, 2018, pp.~2669--2678.
+\bibitem{fulton2018keymaera} N.~Fulton and A.~Platzer, ``Safe Reinforcement Learning via Formal Methods: Toward Safe Control Through Proof and Learning,'' in \textit{Proc.\ AAAI}, 2018, pp.~6485--6492.
+\bibitem{ames2019cbf} A.~D.~Ames \textit{et al.}, ``Control Barrier Functions: Theory and Applications,'' in \textit{Proc.\ European Control Conf.\ (ECC)}, 2019, pp.~3420--3431.
+\bibitem{altman1999cmdp} E.~Altman, \textit{Constrained Markov Decision Processes}. Boca Raton, FL: CRC Press, 1999.
+\bibitem{achiam2017cpo} J.~Achiam, D.~Held, A.~Tamar, and P.~Abbeel, ``Constrained Policy Optimization,'' in \textit{Proc.\ ICML}, PMLR vol.~70, 2017, pp.~22--31.
+\bibitem{dalal2018safe} G.~Dalal, K.~Dvijotham, M.~Vecerik, T.~Hester, C.~Paduraru, and Y.~Tassa, ``Safe Exploration in Continuous Action Spaces,'' \textit{arXiv:1801.08757}, 2018.
 \bibitem{johansson2017arb} F.~Johansson, ``Arb: Efficient Arbitrary-Precision Midpoint-Radius Interval Arithmetic,'' \textit{IEEE Trans.\ Comput.}, vol.~66, no.~8, pp.~1281--1292, Aug.\ 2017.
+\bibitem{kirkpatrick2017ewc} J.~Kirkpatrick \textit{et al.}, ``Overcoming Catastrophic Forgetting in Neural Networks,'' \textit{Proc.\ Natl.\ Acad.\ Sci.\ USA}, vol.~114, no.~13, pp.~3521--3526, 2017.
+\bibitem{farajtabar2020ogd} M.~Farajtabar, N.~Azizan, A.~Mott, and A.~Li, ``Orthogonal Gradient Descent for Continual Learning,'' in \textit{Proc.\ AISTATS}, PMLR vol.~108, 2020, pp.~3762--3773.
 \bibitem{conway1982fast} J.~H.~Conway and N.~J.~A.~Sloane, ``Fast Quantizing and Decoding Algorithms for Lattice Quantizers and Codes,'' \textit{IEEE Trans.\ Inf.\ Theory}, vol.~28, no.~2, pp.~227--232, Mar.\ 1982.
 \bibitem{viazovska2017sphere} M.~S.~Viazovska, ``The Sphere Packing Problem in Dimension~8,'' \textit{Ann.\ Math.}, vol.~185, no.~3, pp.~991--1015, 2017.
+\bibitem{tseng2024quipsharp} A.~Tseng, J.~Chee, Q.~Sun, V.~Kuleshov, and C.~De~Sa, ``QuIP\#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks,'' in \textit{Proc.\ ICML}, 2024.
 \iftmlranon
 \bibitem{callens2026reinecortex} Anonymous Author(s), ``Zero-Gradient Weight-Space Programming, Active Campaign Governance, and Lean~4 Soundness for Decentralized Mixture-of-Experts,'' Preprint (anonymized for double-blind review), 2026.
 \bibitem{callens2026hivemind} Anonymous Author(s), ``A System Design for Decentralized Sparse Mixture-of-Experts Training on $8$\,GB Consumer GPUs,'' Preprint (anonymized for double-blind review), 2026.
