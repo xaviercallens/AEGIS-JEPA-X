@@ -144,7 +144,7 @@ class IsolatedArbiterDaemon:
         )
         try:
             evaluated, latencies = fut.result(timeout=self.watchdog_timeout_ms / 1000.0)
-        except (concurrent.futures.TimeoutError, TimeoutError):
+        except (concurrent.futures.TimeoutError, TimeoutError, RuntimeError):
             elapsed_ms = (time.perf_counter() - t_wall) * 1000.0
             fb_receipt = self.stage3_gate.arbitrate(
                 [],
@@ -182,9 +182,9 @@ class IsolatedArbiterDaemon:
             stage_latencies_ms=latencies,
         )
 
-        # Cross-verify agreement between Python Stage-3 arbitrator and native Rust .ltar worker!
-        if receipt.decision == DecisionKind.CERTIFIED_ACTION and ltar_res.decision != DecisionKind.CERTIFIED_ACTION:
-            # Fail-Closed on any Producer != Verifier discrepancy!
+        # Cross-verify bilateral decision AND selected_policy_id parity between Python and Rust .ltar!
+        py_sel_id = receipt.selected_policy.policy_id if receipt.selected_policy is not None else None
+        if receipt.decision != ltar_res.decision or py_sel_id != ltar_res.selected_policy_id:
             receipt = self.stage3_gate.arbitrate([], active_danger=active_danger, stage_latencies_ms=latencies)
 
         act_names = (
